@@ -466,6 +466,7 @@ main[data-view="reports"]{--tc:var(--blue)}
 .rpwrap{background:var(--raise)}
 .rpv table{width:100%;border-collapse:collapse}
 @media (max-width:820px){.rpv{zoom:.48}}
+.html2pdf__overlay,.html2pdf__container{direction:ltr!important}
 #reportHost{position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;pointer-events:none}
 #report{background:#fff;color:#111;font-family:var(--f-body)}
 #report.wide{width:1060px;padding:0 0 20px}
@@ -2279,7 +2280,7 @@ function rpFixSpaces(root){const w=document.createTreeWalker(root,NodeFilter.SHO
 async function rpPdf(){toast(t("preparing"));try{await loadScript(LIB.pdf)}catch(e){toast(t("failed"));return}
   const X=rpData();const R=X.R;const html=await rpHTML(X,true);
   try{const pages=await rpPaginate(html,R);
-    const opt={margin:0,image:{type:"jpeg",quality:.95},html2canvas:{scale:2,backgroundColor:"#ffffff",useCORS:true,windowWidth:RP_PW+40,scrollX:0,scrollY:0,x:0,y:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:[]}};
+    const opt={margin:0,image:{type:"jpeg",quality:.95},html2canvas:{scale:2,backgroundColor:"#ffffff",useCORS:true,windowWidth:RP_PW,scrollX:0,scrollY:0,x:0,y:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:[]}};
     let w=html2pdf().set(opt).from(pages[0]).toPdf();
     for(const pg of pages.slice(1))w=w.get("pdf").then(pdf=>{pdf.addPage("a4","portrait")}).from(pg).toContainer().toCanvas().toPdf();
     const blob=await w.outputPdf("blob");
@@ -2507,7 +2508,7 @@ async function renderPdf(html,cls,orientation,filename){
   const rep=$("report");rep.className=cls;rep.dir=S.lang==="ar"?"rtl":"ltr";rep.innerHTML=html;
   try{await document.fonts.ready;
     const w=cls==="a4"?794:1060;
-    const blob=await html2pdf().set({margin:cls==="a4"?0:6,image:{type:"jpeg",quality:.95},html2canvas:{scale:2,backgroundColor:"#ffffff",windowWidth:w+40,useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation},pagebreak:{mode:["css","legacy"],avoid:[".avoid","tr"]}}).from(rep).outputPdf("blob");
+    const blob=await html2pdf().set({margin:cls==="a4"?0:6,image:{type:"jpeg",quality:.95},html2canvas:{scale:2,backgroundColor:"#ffffff",windowWidth:w,scrollX:0,scrollY:0,x:0,y:0,useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation},pagebreak:{mode:["css","legacy"],avoid:[".avoid","tr"]}}).from(rep).outputPdf("blob");
     await save(filename,blob);
   }catch(e){console.error(e);toast(t("failed"))}finally{rep.innerHTML=""}
 }
