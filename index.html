@@ -467,6 +467,21 @@ main[data-view="reports"]{--tc:var(--blue)}
 .rpv table{width:100%;border-collapse:collapse}
 @media (max-width:820px){.rpv{zoom:.48}}
 .html2pdf__overlay,.html2pdf__container{direction:ltr!important}
+#gsHost{position:fixed;inset:0;z-index:80}#gsHost[hidden]{display:none}
+.gsback{position:absolute;inset:0;background:rgba(10,20,40,.45);backdrop-filter:blur(2px)}
+.gsbox{position:relative;max-width:680px;margin:7vh auto 0;background:var(--surface);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column;max-height:80vh}
+.gsin{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line,#e3e8f0)}.gsin svg{width:22px;height:22px;flex:none;opacity:.6}
+.gsin input{flex:1;border:0;background:transparent;font-size:1.1rem;padding:8px 4px;outline:none;color:inherit;min-width:0}
+.gsres{overflow:auto;padding:6px 8px 12px}.gsempty{padding:26px 14px;text-align:center;color:var(--muted,#667085)}
+.gsg{font-size:.78rem;font-weight:700;color:var(--muted,#667085);padding:12px 10px 4px}
+.gsi{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer}
+.gsi:hover,.gsi.on{background:var(--raise)}.gsi:focus-visible{outline:2px solid var(--blue)}
+.gsico{font-size:1.2rem;flex:none}.gst{flex:1;min-width:0;display:flex;flex-direction:column}.gst b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gst small{color:var(--muted,#667085);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsn{font-size:.78rem;color:var(--muted,#667085);flex:none}
+body.gs-on{overflow:hidden}
+.church.gsflash{box-shadow:0 0 0 4px var(--yellow),0 8px 30px rgba(247,181,0,.35);transition:box-shadow .3s}
+@media (max-width:640px){.gsbox{margin:0;border-radius:0 0 18px 18px;max-height:92vh}}
+
 #reportHost{position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;pointer-events:none}
 #report{background:#fff;color:#111;font-family:var(--f-body)}
 #report.wide{width:1060px;padding:0 0 20px}
@@ -496,6 +511,7 @@ main[data-view="reports"]{--tc:var(--blue)}
       </div>
       <div class="tools">
         <button class="ibtn install" id="btnInstall" type="button"></button>
+        <button class="ibtn" id="btnSearch" type="button"></button>
         <button class="ibtn" id="btnView" type="button"></button>
         <button class="ibtn" id="btnExport" type="button"></button>
         <button class="ibtn" id="btnLang" type="button"></button>
@@ -1286,7 +1302,7 @@ function applyChrome(){
   const L=(el,icon,label,short)=>{el.innerHTML=icon+`<span class="lbl">${esc(label)}</span>`+(short?`<span class="short" aria-hidden="true">${esc(short)}</span>`:"");el.setAttribute("aria-label",label)};
   L($("btnLang"),"",S.lang==="ar"?"English":"عربي",S.lang==="ar"?"EN":"ع");
   L($("btnTheme"),dark?I.sun:I.moon,t("theme"));$("btnTheme").querySelector(".lbl").remove();$("btnTheme").style.width="36px";$("btnTheme").style.padding="0";
-  L($("btnExport"),I.dl,t("export"));L($("btnInstall"),I.phone,t("install"));
+  L($("btnSearch"),I.search,t("gsBtn"));L($("btnExport"),I.dl,t("export"));L($("btnInstall"),I.phone,t("install"));
   {const al=alertItems(),n=al.filter(x=>x.isNew).length;$("btnBell").innerHTML=I.bell+(n?`<span class="dot num">${n>9?"9+":nf(n)}</span>`:"");$("btnBell").setAttribute("aria-label",t("alerts"));$("btnBell").style.width="36px";$("btnBell").style.padding="0";try{if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
   L($("btnView"),S.viewMode?I.pen:I.eye,S.viewMode?t("edit"):t("view"));
   $("btnView").classList.toggle("on",S.viewMode);$("btnView").hidden=role()==="viewer";
@@ -1417,7 +1433,7 @@ const placeTxt=ch=>[ch.region,ch.city,ch.center,ch.village].filter(Boolean).join
 const pathOf=ch=>[ch.region,ch.city,ch.center,ch.village].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
 function churchCard(ch,d){
   const cl=d.clubsByChurch[ch.id]||[];
-  return `<div class="church"><div class="church-h"><div style="min-width:0"><h3>${esc(ch.name)}</h3><div class="path">${pathOf(ch)}</div></div>
+  return `<div class="church" id="ch-${ch.id}"><div class="church-h"><div style="min-width:0"><h3>${esc(ch.name)}</h3><div class="path">${pathOf(ch)}</div></div>
    ${canE(ch)?`<div class="acts"><button class="icon" data-act="editChurch" data-id="${ch.id}" aria-label="${esc(t("edit"))}">${I.edit}</button><button class="icon" data-act="del" data-kind="church" data-id="${ch.id}" aria-label="${esc(t("del"))}" title="${esc(t("churchDel"))}">${I.del}</button></div>`:""}</div>
    ${ch.pastor||ch.pastorPhone?`<div class="muted" style="font-size:.85rem;padding:0 16px 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="color:var(--ink)">${esc(t("pastorL"))}:</b> ${esc(ch.pastor||"—")} ${ch.pastorPhone?phoneBits(ch.pastorPhone,ch.countryId):""}</div>`:""}
    ${cl.length?cl.map(c=>clubRow(c,d)).join(""):`<div class="club muted" style="display:block">${esc(t("noClubs"))}</div>`}</div>`;
@@ -2001,6 +2017,51 @@ async function doDelete(kind,id){
 }
 
 
+/* ---------- البحث العام: دولة / منطقة / مدينة / كنيسة في كل الدول، من أي صفحة ---------- */
+Object.assign(T.ar,{gsBtn:"بحث",gsPh:"ابحث عن دولة أو منطقة أو مدينة أو كنيسة…",gsCountries:"الدول",gsRegions:"المناطق",gsAreas:"المدن والمناطق الفرعية",gsChurches:"الكنائس",gsNone:"مفيش نتايج",gsHint:"اكتب اسم دولة أو منطقة أو مدينة أو كنيسة أو قسيس أو قائد نادي",gsClubsN:"نوادي",gsChN:"كنيسة",gsLeader:"قائد",gsPastor:"قسيس",gsFilterOn:"بحث"});
+Object.assign(T.en,{gsBtn:"Search",gsPh:"Search a country, region, city or church…",gsCountries:"Countries",gsRegions:"Regions",gsAreas:"Cities & sub-areas",gsChurches:"Churches",gsNone:"No results",gsHint:"Type a country, region, city, church, pastor or club leader name",gsClubsN:"clubs",gsChN:"churches",gsLeader:"leader",gsPastor:"pastor",gsFilterOn:"Search"});
+I.search=I.search||sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>');
+function gsIndex(){const d=D();const out=[];
+  S.countries.forEach(c=>{out.push({k:"c",c:c.id,label:cname(c),sub:"",keys:[c.name,c.nameEn].filter(Boolean).join(" "),n:S.churches.filter(h=>h.countryId===c.id).length});
+    regionsFor(c.id).forEach(r=>{out.push({k:"r",c:c.id,r,label:r,sub:cname(c),keys:r,n:S.churches.filter(h=>h.countryId===c.id&&h.region===r).length});
+      areasFor(c.id,r).forEach(a=>out.push({k:"a",c:c.id,r,a,label:a,sub:cname(c)+" › "+r,keys:a,n:S.churches.filter(h=>h.countryId===c.id&&h.region===r&&h.city===a).length}))})});
+  S.churches.forEach(h=>{const cl=d.clubsByChurch[h.id]||[];out.push({k:"h",id:h.id,c:h.countryId,r:h.region||"",a:h.city||"",label:h.name||"",sub:[cname(d.C[h.countryId]),h.region,h.city].filter(Boolean).join(" › "),
+    keys:[h.name,h.nameEn,h.city,h.region,h.pastor].filter(Boolean).join(" "),extra:cl.map(c=>c.leader).filter(Boolean).join(" "),pastor:h.pastor||"",leaders:cl.map(c=>c.leader).filter(Boolean),n:cl.length})});
+  out.forEach(x=>{x.nk=nName(x.label);x.nall=nName(x.keys+" "+(x.extra||""))});return out}
+let GS=null;
+function gsOpen(){GS={idx:gsIndex(),q:"",sel:0,res:[]};
+  let host=$("gsHost");if(!host){host=document.createElement("div");host.id="gsHost";document.body.appendChild(host)}
+  host.innerHTML=`<div class="gsback" data-gs="close"></div><div class="gsbox" role="dialog" aria-label="${esc(t("gsBtn"))}"><div class="gsin">${I.search}<input id="gsQ" type="search" autocomplete="off" placeholder="${esc(t("gsPh"))}" aria-label="${esc(t("gsPh"))}"><button type="button" class="icon" data-gs="close" aria-label="${esc(t("close")||"✕")}">✕</button></div><div class="gsres" id="gsRes"><div class="gsempty">${esc(t("gsHint"))}</div></div></div>`;
+  host.hidden=false;document.body.classList.add("gs-on");const q=$("gsQ");q.focus();
+  q.addEventListener("input",()=>{GS.q=q.value;GS.sel=0;gsRender()});
+  q.addEventListener("keydown",e=>{if(e.key==="Escape"){gsClose();return}if(!GS.res.length)return;
+    if(e.key==="ArrowDown"){GS.sel=Math.min(GS.res.length-1,GS.sel+1);gsRender(true);e.preventDefault()}
+    else if(e.key==="ArrowUp"){GS.sel=Math.max(0,GS.sel-1);gsRender(true);e.preventDefault()}
+    else if(e.key==="Enter"){gsPick(GS.res[GS.sel]);e.preventDefault()}});
+  host.onclick=e=>{if(e.target.closest('[data-gs="close"]')){gsClose();return}const b=e.target.closest("[data-gi]");if(b)gsPick(GS.res[+b.dataset.gi])}}
+function gsClose(){const h=$("gsHost");if(h){h.hidden=true;h.innerHTML=""}document.body.classList.remove("gs-on");GS=null}
+function gsRender(keepScroll){const box=$("gsRes");if(!box||!GS)return;const words=nName(GS.q).split(" ").filter(Boolean);
+  if(!words.length||nName(GS.q).length<2){GS.res=[];box.innerHTML=`<div class="gsempty">${esc(t("gsHint"))}</div>`;return}
+  const score=x=>{if(!words.every(w=>x.nall.includes(w)))return -1;const q=words.join(" ");return (x.nk===q?100:0)+(x.nk.startsWith(q)?50:0)+(x.nk.includes(q)?20:0)+(words.every(w=>(nName(x.keys)).includes(w))?10:0)};
+  const groups=[["c","gsCountries",6],["r","gsRegions",8],["a","gsAreas",10],["h","gsChurches",25]];GS.res=[];let h="";
+  groups.forEach(([k,lbl,lim])=>{const L=GS.idx.filter(x=>x.k===k).map(x=>[x,score(x)]).filter(z=>z[1]>=0).sort((a,b)=>b[1]-a[1]||a[0].label.localeCompare(b[0].label)).slice(0,lim).map(z=>z[0]);
+    if(!L.length)return;h+=`<div class="gsg">${esc(t(lbl))}</div>`;
+    L.forEach(x=>{const i=GS.res.length;GS.res.push(x);let why="";
+      if(x.k==="h"){const lw=x.leaders.filter(l=>words.some(w=>nName(l).includes(w)));if(lw.length&&!words.every(w=>x.nk.includes(w)))why=`👤 ${esc(t("gsLeader"))}: ${esc(lw[0])}`;else if(x.pastor&&words.some(w=>nName(x.pastor).includes(w))&&!words.every(w=>x.nk.includes(w)))why=`✝ ${esc(t("gsPastor"))}: ${esc(x.pastor)}`}
+      const ico=k==="c"?"🌍":k==="r"?"📍":k==="a"?"🏘":"⛪";
+      h+=`<button type="button" class="gsi ${i===GS.sel?"on":""}" data-gi="${i}"><span class="gsico">${ico}</span><span class="gst"><b>${esc(x.label)}</b>${x.sub||why?`<small>${esc(x.sub)}${why?`${x.sub?" · ":""}${why}`:""}</small>`:""}</span><span class="gsn num">${nf(x.n)} ${esc(k==="h"?t("gsClubsN"):t("gsChN"))}</span></button>`})});
+  box.innerHTML=h||`<div class="gsempty">${esc(t("gsNone"))}</div>`;
+  if(keepScroll){const on=box.querySelector(".gsi.on");if(on)on.scrollIntoView({block:"nearest"})}}
+function gsPick(x){if(!x)return;gsClose();const c=x.c;
+  const setCountry=()=>{S.vf.country=c;S.meetCountry=c;S.prayCountry=c;S.compCountry=c;S.storyCountry=c};
+  if(x.k==="c"){S.af=null;S.tab="countries";S.countryId=c;ls.set("aw_tab",S.tab);render();window.scrollTo(0,0);return}
+  if(x.k==="r"||x.k==="a"){S.af={c,r:x.r,a:x.k==="a"?x.a:""};setCountry();
+    if(!["visits","meetings","prayers","competitions"].includes(S.tab)){S.tab="countries";S.countryId=c;ls.set("aw_tab",S.tab)}
+    render();setTimeout(()=>{const el=document.querySelector("#main .abar");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60);return}
+  // كنيسة: افتح صفحة الدولة على منطقتها ومدينتها، وانزل لكارت الكنيسة وعلّمه
+  S.tab="countries";S.countryId=c;ls.set("aw_tab",S.tab);S.af={c,r:x.r||"",a:x.a||""};render();
+  setTimeout(()=>{const el=document.getElementById("ch-"+x.id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("gsflash");setTimeout(()=>el.classList.remove("gsflash"),2600)},80)}
+
 /* ---------- الأسماء بالإنجليزي للتقارير الإنجليزي ---------- */
 Object.assign(T.ar,{enNames:"الأسماء بالإنجليزي",enNamesSub:"علشان التقرير الإنجليزي يطلع بأسماء إنجليزي للكنائس والأماكن والأشخاص",enDl:"تنزيل ملف الترجمة (Excel)",enDlSub:"فيه كل الكنائس والأماكن والأسماء، والعمود الإنجليزي فاضي للي لسه ما اترجمش",
  enUp:"رفع الملف بعد الترجمة",enUpSub:"بيحدّث الأسماء الإنجليزي في التطبيق كله مرة واحدة",enStatCh:"كنائس ليها اسم إنجليزي",enStatPl:"أماكن مترجمة",enStatPp:"أسماء أشخاص مترجمة",
@@ -2554,6 +2615,8 @@ $("btnBell").onclick=alertsSheet;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
 window.addEventListener("appinstalled",()=>{deferredInstall=null;toast(t("installed"))});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+$("btnSearch").onclick=()=>gsOpen();
+document.addEventListener("keydown",e=>{if(GS||!S.me)return;const tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)))return;if(e.key==="/"||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){if(document.querySelector("#modalRoot .modal"))return;e.preventDefault();gsOpen()}});
 $("btnExport").onclick=()=>{$("exportMenu").innerHTML=`<button data-x="rep">📊 ${esc(t("tReports"))}<small>${esc(t("rpSub"))}</small></button><button data-x="xlsx">${esc(t("xlsAll"))}<small>${esc(t("xlsSub"))}</small></button><button data-x="pdf">${esc(t("pdfCur"))}<small>${esc(t("pdfSub"))}</small></button>${isAdmin()?`<button data-x="json">${esc(t("backupJson"))}<small>${esc(t("backupJsonSub"))}</small></button>`:""}`;$("menuHost").hidden=false};
 $("menuHost").addEventListener("click",e=>{const b=e.target.closest("[data-x]");$("menuHost").hidden=true;if(b)({rep:()=>{S.tab="reports";render();window.scrollTo(0,0)},xlsx:exportXlsx,pdf:exportPdf,json:backupNow}[b.dataset.x])()});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!S.theme)applyChrome()})}catch(e){}
