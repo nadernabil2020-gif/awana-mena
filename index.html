@@ -852,7 +852,7 @@ function wireTeamPick(f,getCid){const box=f.querySelector(".tpick");if(!box)retu
   const q=f.querySelector(".tpq");if(q)q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();box.querySelectorAll(".tpk").forEach(l=>{l.hidden=!!v&&!l.dataset.n.includes(v)&&!l.querySelector("input").checked})});
   if(getCid)return ()=>{const cur=[...box.querySelectorAll("input:checked")].map(i=>i.value);box.innerHTML=teamPick(cur,getCid());n()}}
 const pickedTeam=f=>[...f.querySelectorAll(".tpick input:checked")].map(i=>i.value);
-const teamNames=ids=>(ids||[]).map(id=>(S.team.find(p=>p.id===id)||{}).name).filter(Boolean);
+const teamNames=ids=>(ids||[]).map(id=>(S.team.find(p=>p.id===id)||{}).name).filter(Boolean).map(n=>typeof psEn==="function"?psEn(n):n);
 // role text for a user, used when copying users into the team
 function userRoleTxt(u){if(u.role==="leader"){const m=scopesOf(u);return m.length?t("leaderOf")+" "+m.map(scopeTxt).join("، "):roleName("leader")}return roleName(u.role)}
 async function usersToTeam(btn){const list=S.users.filter(u=>!["pending","disabled"].includes(u.role));let add=0,upd=0;btn.disabled=true;
@@ -1271,7 +1271,7 @@ function countryStats(cid,d){
   const kids=act.reduce((s,c)=>s+(+c.kids||0),0);const vis=act.filter(c=>d.vQ[c.id]).length;const pz=cl.filter(c=>!active(c));
   return {churches:ch.length,clubs:cl.length,active:act.length,kids,paused:pz.length,pausedKids:pz.reduce((s,c)=>s+(+c.kids||0),0),visited:vis,pct:act.length?Math.round(vis*100/act.length):0};
 }
-const cname=c=>c?((S.lang==="en"&&c.nameEn)?c.nameEn:c.name):"—";
+const cname=c=>c?(S.lang==="en"?(c.nameEn||(typeof translit==="function"?translit(c.name):c.name)):c.name):"—";
 
 /* ---------- chrome ---------- */
 const TABS0=[["overview","tOverview","var(--sky)"],["countries","tCountries","var(--red)"],["visits","tVisits","var(--green)"],["training","tTrain","var(--green)"],["meetings","tMeet","var(--blue)"],["competitions","tComp","var(--red)"],["prayers","tPray","var(--sky)"],["stories","tStories","var(--yellow)"],["team","tTeam","var(--sky)"],["reports","tReports","var(--sky)"]];
@@ -1576,9 +1576,12 @@ function storyForm(s,countryId){
   const form=openModal(s.id?t("editStory"):t("addStory"),`<div class="fgrid">
    <div class="f"><label for="sCountry">${esc(t("country"))} *</label><select id="sCountry">${myCountries().map(x=>`<option value="${x.id}" ${s.countryId===x.id?"selected":""}>${esc(cname(x))}</option>`).join("")}</select></div>
    ${fld("sDate",t("storyDate"),s.date,{type:"date"})}${fld("sTitle",t("storyTitle"),s.title,{req:1,full:1})}${fld("sAuthor",t("author"),s.author??(c?c.manager:""),{full:1})}
-   <div class="f full"><label for="sText">${esc(t("storyText"))} *</label><textarea id="sText" style="min-height:170px">${esc(s.text||"")}</textarea></div></div>
+   <div class="f full"><label for="sText">${esc(t("storyText"))} *</label><textarea id="sText" style="min-height:170px">${esc(s.text||"")}</textarea></div>
+   <details class="f full" ${s.titleEn||s.textEn?"open":""}><summary style="cursor:pointer;font-weight:700">🌐 ${esc(t("enOpt"))}</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+    <div class="f"><label for="sTitleEn">${esc(t("storyTitleEn"))}</label><input id="sTitleEn" dir="ltr" value="${esc(s.titleEn||"")}"></div>
+    <div class="f"><label for="sTextEn">${esc(t("storyTextEn"))}</label><textarea id="sTextEn" dir="ltr" style="min-height:140px">${esc(s.textEn||"")}</textarea></div></div></details></div>
    <div class="f"><label>${esc(t("photos"))}</label><div class="slots">${slotHTML(0)}${slotHTML(1)}</div></div>`,async f=>{
-    const data={countryId:f.querySelector("#sCountry").value,date:val(f,"sDate")||today(),title:val(f,"sTitle"),author:val(f,"sAuthor"),text:f.querySelector("#sText").value.trim(),updatedAt:Date.now(),createdAt:s.createdAt||Date.now()};Object.assign(data,stampScope(s,data.countryId));
+    const data={countryId:f.querySelector("#sCountry").value,date:val(f,"sDate")||today(),title:val(f,"sTitle"),author:val(f,"sAuthor"),text:f.querySelector("#sText").value.trim(),titleEn:val(f,"sTitleEn"),textEn:f.querySelector("#sTextEn").value.trim(),updatedAt:Date.now(),createdAt:s.createdAt||Date.now()};Object.assign(data,stampScope(s,data.countryId));
     if(!data.countryId)return merr(t("needCountry"));if(!data.title||!data.text)return merr(t("req"));
     $("msave").textContent=t("saving");
     const ref=s.id?db.doc("stories/"+s.id):db.collection("stories").doc();
@@ -1857,13 +1860,13 @@ function churchForm(ch,countryId){
   ch=ch||{countryId};const d=D();const cls=ch.id?(d.clubsByChurch[ch.id]||[]):[];
   const f=openModal(ch.id?t("editChurch"):t("addChurch"),`<div class="fgrid">
    <div class="f"><label for="hCountry">${esc(t("country"))} *</label><select id="hCountry">${myCountries().map(c=>`<option value="${c.id}" ${ch.countryId===c.id?"selected":""}>${esc(cname(c))}</option>`).join("")}</select></div>
-   ${fld("hName",t("churchName"),ch.name,{req:1})}${fld("hRegion",t("region"),myReg()||ch.region,{list:"lRegion"})}${fld("hCity",t("city"),myArea()||ch.city,{list:"lCity"})}${fld("hCenter",t("center"),myCenter()||ch.center,{list:"lCenter"})}${fld("hVillage",t("village"),ch.village)}${fld("hPastor",t("pastor"),ch.pastor)}${fld("hPastorPh",t("pastorPhone"),ch.pastorPhone,{type:"tel",im:"tel",dir:"ltr"})}</div>
+   ${fld("hName",t("churchName"),ch.name,{req:1})}${fld("hNameEn",t("chNameEn"),ch.nameEn,{dir:"ltr"})}${fld("hRegion",t("region"),myReg()||ch.region,{list:"lRegion"})}${fld("hCity",t("city"),myArea()||ch.city,{list:"lCity"})}${fld("hCenter",t("center"),myCenter()||ch.center,{list:"lCenter"})}${fld("hVillage",t("village"),ch.village)}${fld("hPastor",t("pastor"),ch.pastor)}${fld("hPastorPh",t("pastorPhone"),ch.pastorPhone,{type:"tel",im:"tel",dir:"ltr"})}</div>
    <datalist id="lRegion"></datalist><datalist id="lCity"></datalist><datalist id="lCenter"></datalist>
    <div style="display:flex;justify-content:space-between;align-items:center"><b>${esc(t("clubsOfChurch"))}</b><button type="button" class="btn ghost small" id="addClubRow">${I.plus}${esc(t("addClub"))}</button></div>
    <div id="clubRows" style="display:flex;flex-direction:column;gap:8px">${(cls.length?cls:[{}]).map(clubRowHTML).join("")}</div>
    <div class="f" id="rmPassBox" hidden style="background:var(--red-soft,#fde8e8);border-radius:12px;padding:10px"><label for="rmPass" style="color:var(--red)">${esc(t("rmClubPass"))}</label><input id="rmPass" type="password" inputmode="numeric" autocomplete="off" dir="ltr" style="letter-spacing:6px;text-align:center"></div>`,async f=>{
     {const left=new Set([...f.querySelectorAll(".clubrow")].map(r=>r.dataset.id).filter(Boolean));if(cls.some(c=>!left.has(c.id))&&val(f,"rmPass")!==DEL_PASS)return merr(t("badPass"))}
-    const data={countryId:f.querySelector("#hCountry").value,name:val(f,"hName"),region:val(f,"hRegion"),city:val(f,"hCity"),center:val(f,"hCenter"),village:val(f,"hVillage"),pastor:val(f,"hPastor"),pastorPhone:val(f,"hPastorPh"),updatedAt:Date.now(),createdAt:ch.createdAt||Date.now()};
+    const data={countryId:f.querySelector("#hCountry").value,name:val(f,"hName"),nameEn:val(f,"hNameEn"),region:val(f,"hRegion"),city:val(f,"hCity"),center:val(f,"hCenter"),village:val(f,"hVillage"),pastor:val(f,"hPastor"),pastorPhone:val(f,"hPastorPh"),updatedAt:Date.now(),createdAt:ch.createdAt||Date.now()};
     if(myReg()){data.countryId=myScopes()[0].c;data.region=myReg();if(myArea())data.city=myArea();if(myCenter())data.center=myCenter()}data.area=data.city;
     if(!canAll()&&!inScope(data))return merr(t("outScope")+" "+myScopes().map(scopeTxt).join("، "));
     if(!data.countryId)return merr(t("needCountry"));if(!data.name)return merr(t("req"));
@@ -1998,6 +2001,115 @@ async function doDelete(kind,id){
 }
 
 
+/* ---------- الأسماء بالإنجليزي للتقارير الإنجليزي ---------- */
+Object.assign(T.ar,{enNames:"الأسماء بالإنجليزي",enNamesSub:"علشان التقرير الإنجليزي يطلع بأسماء إنجليزي للكنائس والأماكن والأشخاص",enDl:"تنزيل ملف الترجمة (Excel)",enDlSub:"فيه كل الكنائس والأماكن والأسماء، والعمود الإنجليزي فاضي للي لسه ما اترجمش",
+ enUp:"رفع الملف بعد الترجمة",enUpSub:"بيحدّث الأسماء الإنجليزي في التطبيق كله مرة واحدة",enStatCh:"كنائس ليها اسم إنجليزي",enStatPl:"أماكن مترجمة",enStatPp:"أسماء أشخاص مترجمة",
+ enDone:"اتحدّث: {c} كنيسة، {p} مكان، {n} اسم",enBad:"الملف مش مظبوط — لازم يكون نفس الملف اللي اتنزل من هنا",enHow:"الخطوات: نزّل الملف ← اترجمه (أو ابعته لـ Claude يترجمه) ← ارفعه هنا. اللي مالوش ترجمة بيتكتب بحروف إنجليزي تلقائيًا.",
+ chNameEn:"اسم الكنيسة بالإنجليزي (للتقارير الإنجليزي)",enOpt:"النسخة الإنجليزي (اختياري — للتقارير الإنجليزي)",storyTitleEn:"العنوان بالإنجليزي",storyTextEn:"القصة بالإنجليزي",prayForEn:"Pray for (English)",thankForEn:"Thank God for (English)"});
+Object.assign(T.en,{enNames:"English names",enNamesSub:"So the English report shows English names for churches, places and people",enDl:"Download translation file (Excel)",enDlSub:"All churches, places and names; the English column is empty where not translated yet",
+ enUp:"Upload translated file",enUpSub:"Updates the English names across the app in one go",enStatCh:"churches with English name",enStatPl:"places translated",enStatPp:"people names translated",
+ enDone:"Updated: {c} churches, {p} places, {n} names",enBad:"Wrong file — use the file downloaded from here",enHow:"Steps: download the file → translate it (or send it to Claude) → upload it here. Anything not translated is transliterated automatically.",
+ chNameEn:"Church name in English (for English reports)",enOpt:"English version (optional — for English reports)",storyTitleEn:"Title in English",storyTextEn:"Story in English",prayForEn:"Pray for (English)",thankForEn:"Thank God for (English)"});
+S.placesEn=S.placesEn||{};S.peopleEn=S.peopleEn||{};
+const pairsMap=s=>{const m={};if(s&&s.exists)(s.data().list||[]).forEach(p=>{if(p&&p[0]&&p[1])m[nName(p[0])]=String(p[1]).trim()});return m};
+const enOn=()=>S.lang==="en";const hasAr=s=>/[؀-ۿ]/.test(String(s||""));
+// كلمات شائعة في أسماء الكنائس والأماكن
+const AR_W=(()=>{const raw={"كنيسة":"Church","الكنيسة":"Church","كنيسه":"Church","الإنجيلية":"Evangelical","انجيلية":"Evangelical","إنجيلية":"Evangelical","المشيخية":"Presbyterian","المعمدانية":"Baptist","معمدانية":"Baptist","الرسولية":"Apostolic","رسولية":"Apostolic","الخمسينية":"Pentecostal","خمسينية":"Pentecostal","الأسقفية":"Episcopal","الإخوة":"Brethren","الاخوة":"Brethren","الكاثوليكية":"Catholic","القبطية":"Coptic","الأرثوذكسية":"Orthodox","النعمة":"Grace","نعمة":"Grace","المسيح":"Christ","يسوع":"Jesus","الملك":"King","الحرة":"Free","المستقلة":"Independent","المجمع":"Synod","مجمع":"Assembly","الله":"God","جماعة":"Assembly","خدمة":"Ministry","مركز":"Center","بيت":"House","الصلاة":"Prayer","نهضة":"Revival","القداسة":"Holiness","الثانية":"Second","الأولى":"First","الاولى":"First","الثالثة":"Third","الجديدة":"New","مار":"St.","القديس":"St.","العذراء":"Virgin","السيدة":"Lady","المخلص":"Savior","الراعي":"Shepherd","الصالح":"Good","الفادي":"Redeemer","الكلمة":"Word","الحياة":"Life","الرجاء":"Hope","المحبة":"Love","السلام":"Peace","النور":"Light","الإيمان":"Faith","الحق":"Truth","المعمدان":"Baptist","الحرية":"Freedom","العائلة":"Family","و":"and",
+  "شمال":"North","جنوب":"South","وسط":"Central","شرق":"East","غرب":"West","مصر":"Egypt","القاهرة":"Cairo","الإسكندرية":"Alexandria","الاسكندرية":"Alexandria","الجيزة":"Giza","الصعيد":"Upper Egypt","العليا":"Upper","الدلتا":"Delta","القناة":"Canal","سيناء":"Sinai","بيروت":"Beirut","عمان":"Amman","دمشق":"Damascus","حلب":"Aleppo","حمص":"Homs","بغداد":"Baghdad","الموصل":"Mosul","أربيل":"Erbil","اربيل":"Erbil","البصرة":"Basra","الرباط":"Rabat","الدار":"Dar","البيضاء":"Casablanca","الخرطوم":"Khartoum","السودان":"Sudan","لبنان":"Lebanon","سوريا":"Syria","الأردن":"Jordan","العراق":"Iraq","المغرب":"Morocco","فلسطين":"Palestine","القدس":"Jerusalem","المنيا":"Minya","أسيوط":"Assiut","اسيوط":"Assiut","سوهاج":"Sohag","قنا":"Qena","الأقصر":"Luxor","أسوان":"Aswan","بني":"Beni","سويف":"Suef","الفيوم":"Fayoum","طنطا":"Tanta","المنصورة":"Mansoura","الزقازيق":"Zagazig","شبرا":"Shubra","الإسماعيلية":"Ismailia","السويس":"Suez","بورسعيد":"Port Said","دمياط":"Damietta","البحيرة":"Beheira","الغربية":"Gharbia","المنوفية":"Menoufia","القليوبية":"Qalyubia","الشرقية":"Sharqia","الدقهلية":"Dakahlia","مدينة":"City","قرية":"Village","عزبة":"Ezbet","حي":"District","منطقة":"Area","محافظة":"Governorate","منسق":"Coordinator","منسقة":"Coordinator","مدير":"Director","مديرة":"Director","مسؤول":"Leader","مسئول":"Leader","مسؤولة":"Leader","متطوع":"Volunteer","متطوعة":"Volunteer","مدرب":"Trainer","مدربة":"Trainer","خادم":"Servant","خادمة":"Servant","سكرتير":"Secretary","محاسب":"Accountant","إداري":"Admin","اداري":"Admin","تدريب":"Training","تنسيق":"Coordination","إقليمي":"Regional","اقليمي":"Regional","مساعد":"Assistant","رئيس":"Head","قائد":"Leader","نادي":"Club","النادي":"Club","الأطفال":"Children","أطفال":"Children","رامز": "Ramez", "عادل": "Adel", "يوسف": "Youssef", "مريم": "Mariam", "جرجس": "Gerges", "بطرس": "Boutros", "ابراهيم": "Ibrahim", "إبراهيم": "Ibrahim", "ميخائيل": "Mikhail", "ماجد": "Maged", "عماد": "Emad", "القس": "Rev.", "قس": "Rev.", "الشماس": "Deacon", "أبونا": "Fr.", "ابونا": "Fr.", "مينا": "Mina", "فادي": "Fady", "رامي": "Rami", "سامح": "Sameh", "سامي": "Samy", "نبيل": "Nabil", "عاطف": "Atef", "عزيز": "Aziz", "فوزي": "Fawzy", "شنودة": "Shenouda", "بيشوي": "Bishoy", "كيرلس": "Kirollos", "مرقس": "Morcos", "يوحنا": "Youhanna", "متى": "Matta", "لوقا": "Louka", "بولس": "Boules", "اسحق": "Ishak", "إسحق": "Ishak", "إسحاق": "Ishak", "يعقوب": "Yacoub", "داود": "Dawood", "سليمان": "Soliman", "موسى": "Moussa", "هارون": "Haroun", "إيليا": "Elia", "ايليا": "Elia", "جورج": "George", "جوزيف": "Joseph", "مايكل": "Michael", "أنطونيوس": "Antonios", "انطونيوس": "Antonios", "أندرو": "Andrew", "توماس": "Thomas", "ديفيد": "David", "فيليب": "Philip", "حنا": "Hanna", "نادر": "Nader", "نادية": "Nadia", "منى": "Mona", "ماري": "Mary", "مارينا": "Marina", "ساندرا": "Sandra", "نرمين": "Nermin", "هبة": "Heba", "ريهام": "Reham", "سلمى": "Salma", "سارة": "Sara", "رانيا": "Rania", "دينا": "Dina", "مها": "Maha", "نهى": "Noha", "ايمان": "Eman", "إيمان": "Eman", "ايفون": "Evon", "جاكلين": "Jacqueline", "ليلى": "Laila", "سعاد": "Soad", "عايدة": "Aida", "فيفيان": "Vivian", "كريستين": "Christine", "ماريان": "Marian", "ميرنا": "Mirna", "نيفين": "Nevine", "أميرة": "Amira", "اميرة": "Amira", "سمير": "Samir", "سمر": "Samar", "وجيه": "Wageeh", "وليد": "Walid", "أيمن": "Ayman", "ايمن": "Ayman", "أشرف": "Ashraf", "اشرف": "Ashraf", "أمير": "Amir", "امير": "Amir", "أنور": "Anwar", "بشير": "Bashir", "جمال": "Gamal", "حسام": "Hossam", "خالد": "Khaled", "رأفت": "Raafat", "رفعت": "Refaat", "رضا": "Reda", "سعيد": "Saeed", "شريف": "Sherif", "صموئيل": "Samuel", "طارق": "Tarek", "عصام": "Essam", "فريد": "Farid", "كمال": "Kamal", "مجدي": "Magdy", "محب": "Moheb", "مدحت": "Medhat", "مراد": "Morad", "منير": "Mounir", "ناصر": "Nasser", "هشام": "Hesham", "وائل": "Wael", "ياسر": "Yasser", "رمسيس": "Ramses", "عبد": "Abd", "زكريا": "Zakaria", "إيهاب": "Ehab", "ايهاب": "Ehab", "إسكندر": "Iskander", "ملاك": "Malak", "فرج": "Farag", "عياد": "Ayad", "ثروت": "Tharwat", "رزق": "Rizk", "صبحي": "Sobhy", "عزت": "Ezzat", "نجيب": "Naguib", "لطفي": "Lotfy", "شكري": "Shoukry", "حبيب": "Habib", "غالي": "Ghaly", "نعيم": "Naim", "لبيب": "Labib", "منصور": "Mansour", "ميلاد": "Milad", "بخيت": "Bekhit", "حلمي": "Helmy", "زكي": "Zaki", "عوض": "Awad", "فهمي": "Fahmy", "رشدي": "Roshdy", "إدوارد": "Edward", "ادوارد": "Edward", "الدكتور": "Dr.", "دكتور": "Dr.", "مارك": "Mark", "بيتر": "Peter", "جون": "John", "مرثا": "Martha", "رفقة": "Rebecca", "أستير": "Esther", "استير": "Esther", "تريزا": "Teresa", "هاني": "Hany", "عادلة": "Adla", "إيلي": "Elie", "ايلي": "Elie", "طوني": "Tony", "شادي": "Shady", "جاد": "Gad", "عبير": "Abeer", "نسرين": "Nesrine", "لينا": "Lina", "ريم": "Reem", "رنا": "Rana", "هالة": "Hala", "سوزان": "Suzan", "ناجي": "Nagy", "مكرم": "Makram", "مرقص": "Morcos", "مكاري": "Makary", "أبانوب": "Abanoub", "ابانوب": "Abanoub", "كارولين": "Caroline", "مريانا": "Mariana"};
+  const m={};Object.entries(raw).forEach(([k,v])=>m[nName(k)]=v);return m})();
+const AR_PHR=(()=>{const raw={"مصر العليا": "Upper Egypt", "مصر الوسطى": "Middle Egypt", "الوجه البحري": "Lower Egypt", "الوجه القبلي": "Upper Egypt", "عبد المسيح": "Abdelmasih", "عبد الملاك": "Abdelmalak", "عبد الشهيد": "Abdelshahid", "بني سويف": "Beni Suef", "بور سعيد": "Port Said", "الدار البيضاء": "Casablanca", "شرم الشيخ": "Sharm El Sheikh", "مرسى مطروح": "Marsa Matrouh", "كفر الشيخ": "Kafr El Sheikh", "البحر الأحمر": "Red Sea", "جبل لبنان": "Mount Lebanon"};const m={};Object.entries(raw).forEach(([k,v])=>m[nName(k)]=v);return m})();
+const AR_ORD=new Set(["الاولي","الثانيه","الثالثه"]);
+const AR_ADJ=new Set(["الانجيليه","انجيليه","المشيخيه","المعمدانيه","معمدانيه","الرسوليه","رسوليه","الخمسينيه","خمسينيه","الاسقفيه","الاخوه","الكاثوليكيه","القبطيه","الارثوذكسيه","الحره","المستقله","الثانيه","الاولي","الثالثه","الجديده"]);
+const AR_L={"ا":"a","أ":"a","إ":"e","آ":"a","ب":"b","ت":"t","ث":"th","ج":"g","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","س":"s","ش":"sh","ص":"s","ض":"d","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"k","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","ة":"a","و":"o","ي":"i","ى":"a","ء":"","ئ":"e","ؤ":"o","پ":"p","ڤ":"v","گ":"g"};
+function trWord(w){ // كتابة كلمة عربي بحروف إنجليزي (تقريبية)
+  w=w.replace(/[ً-ْـ]/g,"");if(!w)return"";let pre="";
+  if(/^ال/.test(w)&&w.length>3){pre="El-";w=w.slice(2)}
+  const ch=[...w];const isV=c=>"اأإآويىة".includes(c);let out="";
+  ch.forEach((c,i)=>{let s=AR_L[c]??c;const prev=ch[i-1],next=ch[i+1];
+    if(c==="و"){s=(i===0||(next&&"اأإآ".includes(next)))?"w":"o"}
+    if(c==="ي"){s=(i===0||(next&&"اأإآو".includes(next)))?"y":(i===ch.length-1?"y":"i")}
+    if(c==="ة")s=(i===ch.length-1)?"a":"t";
+    // صوت بين حرفين ساكنين في الأول والآخر
+    if(i===1&&!isV(c)&&prev&&!isV(prev))out+="a";
+    if(i===ch.length-1&&i>1&&!isV(c)&&prev&&!isV(prev))out+="e";
+    out+=s});
+  out=out.replace(/(.)\1\1+/g,"$1$1");return pre+(out.charAt(0).toUpperCase()+out.slice(1))}
+function translit(s){s=String(s||"").trim();if(!s||!hasAr(s))return s;
+  if(AR_PHR[nName(s)])return AR_PHR[nName(s)];
+  const toks=s.split(/(\s+|[-–—،,()\/|])/);const words=toks.filter(x=>x&&!/^\s+$/.test(x));
+  const tw=w=>{if(!hasAr(w))return w;const k=nName(w);if(AR_W[k])return AR_W[k];
+    if(/^[وب]/.test(w)&&w.length>3){const r=nName(w.slice(1));if(AR_W[r])return (w[0]==="و"?"and ":"")+AR_W[r]}
+    if(/^بال/.test(w)&&w.length>4){const r=nName("ال"+w.slice(3));return AR_W[r]||trWord("ال"+w.slice(3))}
+    if(/^لل/.test(w)&&w.length>4){const r=nName("ال"+w.slice(2));if(AR_W[r])return "for "+AR_W[r]}
+    return trWord(w)};
+  // «الكنيسة الإنجيلية …» → «Evangelical Church …»
+  const ks=words.map(nName);
+  if(ks.length>1&&(ks[0]==="الكنيسه"||ks[0]==="كنيسه")){let j=1;const adj=[],ord=[];while(j<ks.length&&AR_ADJ.has(ks[j])){(AR_ORD.has(ks[j])?ord:adj).push(AR_W[ks[j]]||trWord(words[j]));j++}
+    const restW=words.slice(j).filter(w=>!/^[-–—،,()\/|]$/.test(w));
+    if(restW.length&&/^ب[^ا]/.test(restW[0])&&restW[0].length>3&&!AR_W[nName(restW[0])]&&!(restW[1]&&AR_PHR[nName(restW[0]+" "+restW[1])]))restW[0]=restW[0].slice(1);
+    if(adj.length||ord.length){const rest=restW.map(tw).join(" ");return [...ord,...adj].join(" ")+" Church"+(rest?", "+rest.replace(/^(in |and )/,""):"")}
+    const rest=restW.map(tw).join(" ");if(rest)return rest+" Church"}
+  const out=[];for(let i=0;i<words.length;i++){const w=words[i];
+    if(w==="،"){out.push(",");continue}if(!hasAr(w)){out.push(w);continue}
+    const bg=i+1<words.length&&hasAr(words[i+1])?nName(w+" "+words[i+1]):"";if(bg&&AR_PHR[bg]){out.push(AR_PHR[bg]);i++;continue}
+    out.push(tw(w))}
+  return out.join(" ").replace(/\s+([,)])/g,"$1").replace(/\(\s+/g,"(").replace(/\s+/g," ").trim()}
+const plEn=s=>{if(!s||!enOn()||!hasAr(s))return s;return S.placesEn[nName(s)]||translit(s)};
+const psEn=s=>{if(!s||!enOn()||!hasAr(s))return s;const k=nName(s);if(S.peopleEn[k])return S.peopleEn[k];
+  return String(s).split(/\s*[،,]\s*/).map(p=>S.peopleEn[nName(p)]||translit(p)).join(", ")};
+const chEn=ch=>!ch?"":(enOn()?(ch.nameEn||translit(ch.name||"")):(ch.name||""));
+// نسخة من بيانات التقرير بالأسماء الإنجليزي (لما اللغة إنجليزي)
+function enView(X){if(!enOn())return X;
+  const L=ch=>ch?Object.assign({},ch,{name:chEn(ch),region:plEn(ch.region),city:plEn(ch.city),center:plEn(ch.center),village:plEn(ch.village),pastor:psEn(ch.pastor)}):ch;
+  const CH={};Object.keys(X.d.CH).forEach(k=>CH[k]=L(X.d.CH[k]));const d=Object.assign({},X.d,{CH});
+  const LC=c=>c?Object.assign({},c,{leader:psEn(c.leader)}):c;
+  const row=r=>Object.assign({},r,{ch:(r.c&&CH[r.c.churchId])||L(r.ch),c:LC(r.c)});
+  const pl=x=>Object.assign({},x,{region:plEn(x.region),town:plEn(x.town)});
+  const cur=Object.assign({},X.cur,{ST:X.cur.ST.map(s=>Object.assign({},s,{title:s.titleEn||s.title,text:s.textEn||s.text,author:psEn(s.author)})),
+    PR:X.cur.PR.map(p=>Object.assign(pl(p),{prayFor:p.prayForEn||p.prayFor,thankFor:p.thankForEn||p.thankFor,from:psEn(p.from)})),
+    V:X.cur.V.map(v=>Object.assign({},v,{visitor:psEn(v.visitor)})),TR:X.cur.TR.map(x=>Object.assign(pl(x),{trainer:psEn(x.trainer)})),MT:X.cur.MT.map(pl),CP:X.cur.CP.map(pl)});
+  return Object.assign({},X,{d,cur,clubs:X.clubs.map(LC),stale:X.stale.map(row),untr:X.untr.map(row),paused:X.paused.map(row),gaps:X.gaps.map(row),
+    noClub:X.noClub.map(r=>Object.assign({},r,{ch:CH[r.ch.id]||L(r.ch)})),breakdown:X.lvl==="country"?X.breakdown:X.breakdown.map(b=>Object.assign({},b,{n:plEn(b.n)})),
+    team:X.team.map(x=>Object.assign({},x,{p:Object.assign({},x.p,{name:psEn(x.p.name),role:x.p.role&&hasAr(x.p.role)?(S.peopleEn[nName(x.p.role)]||translit(x.p.role)):x.p.role})})),plans:X.plans.map(p=>Object.assign({},p,{visitor:psEn(p.visitor)}))})}
+
+/* ---- أداة ترجمة الأسماء (للأدمن): تنزيل Excel ← ترجمة ← رفع ---- */
+function enCollect(){
+  const places=new Set(),people=new Set();const addP=v=>{if(v&&hasAr(v))places.add(String(v).trim())};const addN=v=>{if(v&&hasAr(v))String(v).split(/\s*[،,]\s*/).forEach(x=>{x=x.trim();if(x&&hasAr(x))people.add(x)})};
+  S.countries.forEach(c=>{(c.regions||[]).forEach(addP);(c.towns||[]).forEach(z=>addP(z.n))});
+  S.churches.forEach(c=>{[c.region,c.city,c.center,c.village].forEach(addP);addN(c.pastor)});
+  S.clubs.forEach(c=>addN(c.leader));S.team.forEach(p=>{addN(p.name);addP(p.region)});
+  [S.meetings,S.competitions,S.prayers,S.trainings].forEach(L=>(L||[]).forEach(x=>{addP(x.region);addP(x.town)}));
+  S.visits.forEach(v=>addN(v.visitor));S.trainings.forEach(x=>addN(x.trainer));S.stories.forEach(s=>addN(s.author));S.prayers.forEach(p=>addN(p.from));
+  const byK=(set,m)=>{const seen=new Set();return [...set].filter(v=>{const k=nName(v);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.localeCompare(b,"ar")).map(v=>[v,m[nName(v)]||""])};
+  return {places:byK(places,S.placesEn),people:byK(people,S.peopleEn)}}
+function enNamesForm(){
+  const {places,people}=enCollect();const chOk=S.churches.filter(c=>c.nameEn).length,plOk=places.filter(p=>p[1]).length,ppOk=people.filter(p=>p[1]).length;
+  const f=openModal(t("enNames"),`<p class="muted" style="margin:0 0 12px">${esc(t("enHow"))}</p>
+   <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px"><div class="tile blue"><b class="num">${nf(chOk)} / ${nf(S.churches.length)}</b><span>${esc(t("enStatCh"))}</span></div><div class="tile green"><b class="num">${nf(plOk)} / ${nf(places.length)}</b><span>${esc(t("enStatPl"))}</span></div><div class="tile yellow"><b class="num">${nf(ppOk)} / ${nf(people.length)}</b><span>${esc(t("enStatPp"))}</span></div></div>
+   <div style="display:flex;flex-direction:column;gap:10px"><button type="button" class="btn" id="enDl">${I.dl}${esc(t("enDl"))}</button><small class="muted">${esc(t("enDlSub"))}</small>
+   <label class="btn green" style="cursor:pointer">${I.plus}${esc(t("enUp"))}<input type="file" id="enUpF" accept=".xlsx,.xls" hidden></label><small class="muted">${esc(t("enUpSub"))}</small><div id="enMsg" style="font-weight:700"></div></div>`,async()=>{});
+  const sb=$("msave");if(sb)sb.hidden=true;
+  f.querySelector("#enDl").onclick=async()=>{try{await loadScript(LIB.xlsx)}catch(e){toast(t("failed"));return}
+    const wb=XLSX.utils.book_new();const d=D();
+    const ch=[["ID","Country","Region","City","Arabic name","English name"]].concat([...S.churches].sort((a,b)=>(a.countryId||"").localeCompare(b.countryId||"")||(a.region||"").localeCompare(b.region||"")||(a.name||"").localeCompare(b.name||"")).map(c=>[c.id,((d.C[c.countryId]||{}).nameEn||(d.C[c.countryId]||{}).name||""),c.region||"",c.city||"",c.name||"",c.nameEn||""]));
+    const add=(name,rows,w)=>{const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,name)};
+    add("Churches",ch,[22,14,18,18,40,40]);add("Places",[["Arabic","English"]].concat(places),[34,34]);add("People",[["Arabic","English"]].concat(people),[34,34]);
+    const out=XLSX.write(wb,{type:"array",bookType:"xlsx"});await save("awana-english-names.xlsx",new Blob([out],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))};
+  f.querySelector("#enUpF").onchange=async e=>{const file=e.target.files[0];if(!file)return;const msg=f.querySelector("#enMsg");msg.textContent=t("saving");
+    try{await loadScript(LIB.xlsx);const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});
+      const rows=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:""}).slice(1):null;
+      const C=rows("Churches"),P=rows("Places"),N=rows("People");if(!C&&!P&&!N){msg.textContent=t("enBad");return}
+      let nc=0;const ups=[];(C||[]).forEach(r=>{const id=String(r[0]||"").trim(),en=String(r[5]||"").trim();const c=S.churches.find(x=>x.id===id);if(c&&en!==(c.nameEn||""))ups.push([id,en])});
+      for(let i=0;i<ups.length;i+=400){const bt=db.batch();ups.slice(i,i+400).forEach(([id,en])=>bt.update(db.doc("churches/"+id),{nameEn:en}));await bt.commit();nc+=Math.min(400,ups.length-i)}
+      const merge=(rws,cur)=>{const m=Object.assign({},cur);const orig={};Object.keys(cur).forEach(k=>orig[k]=k);(rws||[]).forEach(r=>{const a=String(r[0]||"").trim(),en=String(r[1]||"").trim();if(a&&en)m[nName(a)]=en});return m};
+      const toList=(m,src)=>{const L=[];const back={};src.forEach(([a])=>back[nName(a)]=a);Object.keys(m).forEach(k=>L.push([back[k]||k,m[k]]));return L};
+      const all=enCollect();let np=0,nn=0;
+      if(P){const m=merge(P,S.placesEn);np=Object.keys(m).filter(k=>m[k]!==S.placesEn[k]).length;await db.doc("config/placesEn").set({list:toList(m,all.places),updatedAt:Date.now()});S.placesEn=m}
+      if(N){const m=merge(N,S.peopleEn);nn=Object.keys(m).filter(k=>m[k]!==S.peopleEn[k]).length;await db.doc("config/peopleEn").set({list:toList(m,all.people),updatedAt:Date.now()});S.peopleEn=m}
+      msg.textContent=t("enDone").replace("{c}",nf(nc)).replace("{p}",nf(np)).replace("{n}",nf(nn));logAct("edit","place","English names: "+nc+"/"+np+"/"+nn);
+    }catch(err){console.error(err);msg.textContent=t("failed")}e.target.value=""};
+}
+
 /* ---------- طلبات الصلاة: صلاة من أجل + نشكر الله من أجل ---------- */
 Object.assign(T.ar,{tPray:"طلبات الصلاة",praySub:"طلبات الصلاة والشكر من الكنائس والنوادي والخدمة",addPray:"إضافة طلب صلاة",editPray:"تعديل طلب الصلاة",
  prayFor:"صلاة من أجل",thankFor:"نشكر الله من أجل",prayFrom:"مقدّم من (اختياري)",prayChurch:"الكنيسة (اختياري)",prayNoCh:"— بدون كنيسة —",
@@ -2033,10 +2145,13 @@ function prayForm(x){
    <div class="f"><label for="prChurch">${esc(t("prayChurch"))}</label><select id="prChurch"></select></div>${fld("prFrom",t("prayFrom"),x.from)}
    <div class="f full"><label for="prPray">🙏 ${esc(t("prayFor"))}</label><textarea id="prPray" rows="4">${esc(x.prayFor||"")}</textarea></div>
    <div class="f full"><label for="prThank">🎉 ${esc(t("thankFor"))}</label><textarea id="prThank" rows="4">${esc(x.thankFor||"")}</textarea></div>
+   <details class="f full" ${x.prayForEn||x.thankForEn?"open":""}><summary style="cursor:pointer;font-weight:700">🌐 ${esc(t("enOpt"))}</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+    <div class="f"><label for="prPrayEn">🙏 ${esc(t("prayForEn"))}</label><textarea id="prPrayEn" dir="ltr" rows="3">${esc(x.prayForEn||"")}</textarea></div>
+    <div class="f"><label for="prThankEn">🎉 ${esc(t("thankForEn"))}</label><textarea id="prThankEn" dir="ltr" rows="3">${esc(x.thankForEn||"")}</textarea></div></div></details>
    <label class="f full" style="flex-direction:row;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="prAns" ${x.answered?"checked":""} style="width:20px;height:20px"><span>${esc(t("prayMarkAns"))}</span></label></div>
    <datalist id="lprRegion"></datalist><datalist id="lprTown"></datalist>`,async f=>{
     const data={countryId:f.querySelector("#prCountry").value,date:val(f,"prDate"),region:val(f,"prRegion"),town:val(f,"prTown"),churchId:f.querySelector("#prChurch").value||"",from:val(f,"prFrom"),
-      prayFor:f.querySelector("#prPray").value.trim(),thankFor:f.querySelector("#prThank").value.trim(),answered:f.querySelector("#prAns").checked,by:(x.by||S.me.id),updatedAt:Date.now(),createdAt:x.createdAt||Date.now()};
+      prayFor:f.querySelector("#prPray").value.trim(),thankFor:f.querySelector("#prThank").value.trim(),prayForEn:f.querySelector("#prPrayEn").value.trim(),thankForEn:f.querySelector("#prThankEn").value.trim(),answered:f.querySelector("#prAns").checked,by:(x.by||S.me.id),updatedAt:Date.now(),createdAt:x.createdAt||Date.now()};
     if(data.churchId&&(!data.region||!data.town)){const ch=S.churches.find(c=>c.id===data.churchId)||{};data.region=data.region||ch.region||"";data.town=data.town||ch.city||""}
     if(myReg()){data.countryId=myScopes()[0].c;data.region=myReg();if(myArea())data.town=myArea()}
     data.area=data.town;data.center=myCenter()||x.center||"";
@@ -2099,7 +2214,7 @@ function rpSetPreset(R,p){R.preset=p;const td=today();const [y,m]=td.split("-").
 function rpDefaults(){if(S.rep)return S.rep;const cs=[...new Set(myScopes().map(x=>x.c))];
   return S.rep=rpSetPreset({cid:scoped()&&cs.length===1?cs[0]:(S.countries.length===1?S.countries[0].id:""),reg:"",aud:"board"},"q")}
 function rpRegions(cid){if(!cid)return[];const co=S.countries.find(c=>c.id===cid)||{};return [...new Set((co.regions||[]).concat(S.churches.filter(c=>c.countryId===cid).map(c=>c.region)).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
-function rpPlaceTxt(R){return R.cid?cname(S.countries.find(c=>c.id===R.cid))+(R.reg?" › "+R.reg:""):t("rpAllME")}
+function rpPlaceTxt(R){return R.cid?cname(S.countries.find(c=>c.id===R.cid))+(R.reg?" › "+plEn(R.reg):""):t("rpAllME")}
 const pctCh=(a,b)=>!b?(a?null:0):Math.round((a-b)*100/b);
 
 function rpData(){
@@ -2174,7 +2289,7 @@ const rpTable=(head,rows,small)=>rows.length?`<table style="font-size:${small?10
 const rpLastTxt=x=>x.last?`${fmtDate(x.last)} <span style="color:${RC.mut}">(${nf(x.days)} ${esc(t("rpDays"))})</span>`:`<span style="color:${RC.red}">${esc(t("rpNoVisit"))}</span>`;
 
 async function rpHTML(X,withPhotos){
-  const {R,cur,prev,d}=X;const aud=R.aud;
+  X=enView(X);const {R,cur,prev,d}=X;const aud=R.aud;
   const head=`<div class="rband" style="background:${RC.blue};color:#fff;display:flex;justify-content:space-between;align-items:center;padding:24px 34px"><div><div style="font-family:var(--f-display);font-size:24px">${esc(t("rpTitle_"+aud))}</div><div style="font-size:13px;font-weight:700;margin-top:4px">${esc(rpPlaceTxt(R))}</div><div style="font-size:12px;opacity:.9;margin-top:2px" class="num">${esc(t("rpFrom"))} ${fmtDate(R.from)} ${esc(t("rpTo"))} ${fmtDate(R.to)} · ${esc(t("printed"))}: ${fmtDate(today())}</div></div><img src="${LOGO_W}" alt="Awana" style="height:44px;width:auto"></div>${rStripe}`;
   let b="";
   // ١) الصورة الحالية
@@ -2234,7 +2349,7 @@ async function rpHTML(X,withPhotos){
 let rpTok=0;
 function vReports(){
   const R=rpDefaults();const cs=scoped()?myCountries():S.countries;
-  let h=`<div class="sec-head"><div><h2>${dots}${esc(t("tReports"))}</h2><p>${esc(t("rpSub"))}</p></div><div class="chips"><button class="btn" data-act="rpPdf">${I.dl}${esc(t("rpPdf"))}</button><button class="btn green" data-act="rpXlsx">${I.dl}${esc(t("rpXlsx"))}</button></div></div>`;
+  let h=`<div class="sec-head"><div><h2>${dots}${esc(t("tReports"))}</h2><p>${esc(t("rpSub"))}</p></div><div class="chips"><button class="btn" data-act="rpPdf">${I.dl}${esc(t("rpPdf"))}</button><button class="btn green" data-act="rpXlsx">${I.dl}${esc(t("rpXlsx"))}</button>${canAllV()?`<button class="btn ghost" data-act="enNames">🌐 ${esc(t("enNames"))}</button>`:""}</div></div>`;
   h+=`<div class="panel"><div class="fgrid" style="align-items:end">
     <div class="f"><label for="rpPreset">${esc(t("rpPeriod"))}</label><select id="rpPreset">${RP_PRESETS.map(k=>`<option value="${k}" ${R.preset===k?"selected":""}>${esc(t("rp_"+k))}</option>`).join("")}</select></div>
     <div class="f"><label for="rpFrom">${esc(t("rpFrom"))}</label><input id="rpFrom" type="date" value="${esc(R.from)}"></div>
@@ -2287,7 +2402,7 @@ async function rpPdf(){toast(t("preparing"));try{await loadScript(LIB.pdf)}catch
     await save(safeName(`${t("rpTitle_"+R.aud)} ${rpPlaceTxt(R)} ${R.from} - ${R.to}`)+".pdf",blob);
   }catch(e){console.error(e);toast(t("failed"))}finally{$("report").innerHTML=""}}
 async function rpXlsx(){toast(t("preparing"));try{await loadScript(EXCELJS_URL)}catch(e){toast(t("failed"));return}
-  try{const X=rpData(),{R,cur,prev,d}=X;const wb=new ExcelJS.Workbook();wb.creator="Awana Middle East";const rtl=S.lang==="ar";
+  try{const X=enView(rpData()),{R,cur,prev,d}=X;const wb=new ExcelJS.Workbook();wb.creator="Awana Middle East";const rtl=S.lang==="ar";
     const D8=s=>{if(!s)return null;const [y,m,dd]=s.split("-").map(Number);return new Date(Date.UTC(y,m-1,dd))};
     const sheet=(name,cols,rows)=>{const ws=wb.addWorksheet(name.slice(0,31),{views:[{rightToLeft:rtl,state:"frozen",ySplit:1}]});
       ws.columns=cols.map(c=>({header:c[0],key:c[0],width:c[1]||14,style:c[2]==="d"?{numFmt:"dd/mm/yyyy"}:c[2]==="p"?{numFmt:"0%"}:{}}));
@@ -2354,6 +2469,7 @@ document.addEventListener("click",e=>{
    case"rpAud":rpDefaults().aud=id;render();break;
    case"rpPdf":rpPdf();break;
    case"rpXlsx":rpXlsx();break;
+   case"enNames":enNamesForm();break;
    case"usersToTeam":usersToTeam(a);break;
    case"toggleRole":S.open["r_"+id]=!S.open["r_"+id];render();break;
    case"af":S.af={c:a.dataset.c,r:a.dataset.r,a:a.dataset.a};render();break;
@@ -2723,6 +2839,8 @@ function startData(){
   stopData();S.subscribed=true;S.dataRole=role();
   COLS.forEach(subscribe);
   if(canFinRead())dataUnsubs.push(db.collection("finance").onSnapshot(s=>{S.finance=s.docs.map(x=>Object.assign({id:x.id},x.data()));render()},e=>console.error("finance",e)));else S.finance=[];
+  dataUnsubs.push(db.doc("config/placesEn").onSnapshot(s=>{S.placesEn=pairsMap(s)},()=>{}));
+  dataUnsubs.push(db.doc("config/peopleEn").onSnapshot(s=>{S.peopleEn=pairsMap(s)},()=>{}));
   dataUnsubs.push(db.doc("config/programs").onSnapshot(s=>{S.extraPrograms=(s.exists&&Array.isArray(s.data().extra))?s.data().extra:[];render()},()=>{}));
   if(isAdmin()){dataUnsubs.push(db.collection("users").onSnapshot(s=>{S.users=s.docs.map(x=>Object.assign({id:x.id},x.data()));render();setTimeout(syncLeaders,800)},e=>console.error(e)));
     dataUnsubs.push(db.collection("invites").onSnapshot(s=>{S.invites=s.docs.map(x=>Object.assign({id:x.id},x.data()));if(S.tab==="users")render()},e=>console.error(e)));
