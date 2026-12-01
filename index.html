@@ -467,6 +467,7 @@ main[data-view="reports"]{--tc:var(--blue)}
 .rpv table{width:100%;border-collapse:collapse}
 @media (max-width:820px){.rpv{zoom:.48}}
 .html2pdf__overlay,.html2pdf__container{direction:ltr!important}
+.vachk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0;padding:8px 10px;border-radius:12px;background:var(--raise);cursor:pointer;font-weight:700;font-size:.9rem}.vachk input{width:18px;height:18px;margin:0}.vachk small{flex-basis:100%;font-weight:400;font-size:.78rem}
 #gsHost{position:fixed;inset:0;z-index:80}#gsHost[hidden]{display:none}
 .gsback{position:absolute;inset:0;background:rgba(10,20,40,.45);backdrop-filter:blur(2px)}
 .gsbox{position:relative;max-width:680px;margin:7vh auto 0;background:var(--surface);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;display:flex;flex-direction:column;max-height:80vh}
@@ -604,7 +605,7 @@ ar:{title:"أوانا الشرق الأوسط",brandName:"الشرق الأوس�
  nocfgTitle:"التطبيق لسه مش مربوط بـ Firebase",nocfgText:"الصق بيانات مشروع Firebase في أول ملف index.html في الجزء المكتوب عليه FIREBASE_CONFIG.",
  authFail:"تعذّر تسجيل الدخول. حاول مرة تانية.",signedAs:"داخل باسم",
  usersSub:"وافق على الطلبات الجديدة وحدد صلاحية كل شخص",noUsers:"لا يوجد مستخدمين بعد",
- rolePending:"في انتظار الموافقة",roleViewer:"مشاهدة فقط",roleLeader:"مسؤول دولة",roleAdmin:"أدمن",roleDisabled:"موقوف",
+ rolePending:"في انتظار الموافقة",roleViewer:"مشاهدة فقط",viewAllLbl:"يشوف كل الدول (مشاهدة بس)",viewAllHint:"وبيعدّل في الدول والمناطق اللي متحددة تحت بس",roleLeader:"مسؤول دولة",roleAdmin:"أدمن",roleDisabled:"موقوف",
  pickCountry:"اختر الدولة",you:"أنت",roleLbl:"الصلاحية",leaderNoCountry:"اختر دولة لمسؤول الدولة علشان يقدر يعدّل",scopeReg:"المنطقة الكبيرة",roleRegL:"مسؤول منطقة",roleMultiL:"مسؤول أكتر من مكان",addScope:"إضافة مكان",noRegion:"بدون منطقة",noArea:"بدون منطقة فرعية",regLeaders:"مسؤولين المناطق",teams:"الفرق",teamOf:"فريق",teamGeneral:"فريق عام (بدون منطقة)",teamReg:"الفريق (المنطقة)",attNum:"عدد الحاضرين",trPlaces:"المنطقة والمدينة (لو التدريب مجمع ضيف كل الأماكن)",addPlaceT:"إضافة مكان تاني",tRoles:"أدوار الفريق",rolesSub:"كل عضو في الفريق ودوره، ومشاركاته في الزيارات والتدريبات واللقاءات والمسابقات",usersToTeam:"نقل المستخدمين للفريق",usersToTeamDone:"اتضاف {a} للفريق واتحدث {u}",teamPart:"أعضاء الفريق المشاركين",noTeamPick:"مفيش أعضاء فريق في الدولة دي — ضيفهم من «أدوار الفريق»",leaderOf:"مسؤول",lastAct:"آخر مشاركة",showAct:"عرض المشاركات",hideAct:"إخفاء المشاركات",visit1:"زيارة",training1:"تدريب",comp1:"مسابقة",rolesHint:"دوس «نقل المستخدمين للفريق» علشان كل المستخدمين يتضافوا بأدوارهم.",allAreas:"كل المناطق",allOf:"كل",noMgr:"بدون مسؤول دولة",mgrCleared:"اتشال — دوس حفظ",editName:"تعديل الاسم",shownName:"الاسم اللي يظهر في التطبيق",nameNote:"الاسم ده هيفضل ثابت ومش هيتغير لما الشخص يدخل بحساب جوجل.",scopeAreaPh:"المنطقة الفرعية (اختياري) — اكتب أو اختار",scopeHow:"اختار الدولة (والمنطقة لو عايز) تحت، وبعدين دوس «إضافة مكان» علشان يتحفظ 👇",addScopeMore:"إضافة مكان تاني",scopeDup:"المكان ده مضاف قبل كده",outScope:"المكان ده برة صلاحيتك. صلاحيتك على:",roleAreaL:"مسؤول منطقة فرعية",scopeArea:"المنطقة الفرعية",scopeAllCountry:"كل الدولة (مسؤول دولة)",scopeAllReg:"كل المنطقة (مسؤول المنطقة كلها)",scopeRegOnly:"مسؤول:",scopeAreaOnly:"منطقة فرعية:",scopeBar:"صلاحيتك على",scopeBar2:"بتشوف وتعدّل بيانات منطقتك بس.",
  qVisited:"اتزارت الربع ده",
  tTrain:"التدريب",tMeet:"اللقاءات",meetSub:"لقاءات أوانا مع القادة والأهالي والكنائس",addMeet:"إضافة لقاء",editMeet:"تعديل اللقاء",meetTitle:"اسم اللقاء",meetDate:"تاريخ اللقاء",meetType:"نوع اللقاء",meetAtt:"عدد الحضور",meetChurches:"الكنائس اللي حضرت",meetPhotos:"صور اللقاء (لحد ٦ صور)",noMeets:"لسه مفيش لقاءات",noMeetsHint:"سجّل أول لقاء بالتاريخ والمكان والكنائس وعدد الحضور والصور.",mt_leaders:"لقاء قادة نوادي",mt_parents:"لقاء أهالي",mt_pastors:"لقاء قسوس وكنائس",mt_intro:"لقاء تعريفي بأوانا",mt_team:"لقاء فريق",meetGoals:"هدف اللقاء",meetGoalsHint:"(ممكن تختار أكتر من هدف)",mg_admin:"إداري",mg_training:"تدريبي",mg_followup:"متابعة",mg_planning:"تخطيط",mg_other:"أخرى",mt_other:"لقاء آخر",kMeet:"لقاء",tComp:"المسابقات",compSub:"مسابقات أوانا في كل دولة ومنطقة",addComp:"إضافة مسابقة",editComp:"تعديل المسابقة",compTitle:"اسم المسابقة",compDate:"تاريخ المسابقة",contestants:"المتسابقين",teamCount:"عدد الفريق",volCount:"عدد المتطوعين",compChurches:"الكنائس المشاركة",compOtherCh:"كنائس تانية مش متسجلة (كل كنيسة في سطر)",compPhotos:"صور المسابقة (لحد ٦ صور)",noComps:"لسه مفيش مسابقات",noCompsHint:"سجّل أول مسابقة بالتاريخ والمكان والكنائس والأعداد والصور.",noChurchesHere:"مفيش كنائس متسجلة في المكان ده — اكتبها تحت",churchesN:"عدد الكنائس",kComp:"مسابقة",goals:"أهداف السنة",goalsSub:"المستهدف مقابل المحقق",setGoals:"تحديد الأهداف",year:"السنة",noGoals:"لم يتم تحديد أهداف لهذه السنة",
@@ -687,7 +688,7 @@ en:{title:"Awana Middle East",brandName:"Middle East",sub:"Clubs, churches and v
  nocfgTitle:"The app isn't connected to Firebase yet",nocfgText:"Paste your Firebase project config at the top of index.html, in the FIREBASE_CONFIG block.",
  authFail:"Couldn't sign in. Please try again.",signedAs:"Signed in as",
  usersSub:"Approve new requests and set each person's access",noUsers:"No users yet",
- rolePending:"Waiting for approval",roleViewer:"View only",roleLeader:"Country leader",roleAdmin:"Admin",roleDisabled:"Disabled",
+ rolePending:"Waiting for approval",roleViewer:"View only",viewAllLbl:"Sees all countries (view only)",viewAllHint:"and edits only the countries/regions set below",roleLeader:"Country leader",roleAdmin:"Admin",roleDisabled:"Disabled",
  pickCountry:"Choose country",you:"You",roleLbl:"Access",leaderNoCountry:"Choose a country so this leader can edit",scopeReg:"Main region",roleRegL:"Region leader",roleMultiL:"Leader of several places",addScope:"Add place",noRegion:"No region",noArea:"No sub-area",regLeaders:"Region leaders",teams:"Teams",teamOf:"Team",teamGeneral:"General team (no region)",teamReg:"Team (region)",attNum:"Number of attendees",trPlaces:"Region and city (for a joint training add every place)",addPlaceT:"Add another place",tRoles:"Team roles",rolesSub:"Every team member, their role, and their part in visits, trainings, meetings and competitions",usersToTeam:"Copy users to team",usersToTeamDone:"{a} added to the team, {u} updated",teamPart:"Team members taking part",noTeamPick:"No team members in this country — add them from Team roles",leaderOf:"Leader of",lastAct:"Last activity",showAct:"Show activities",hideAct:"Hide activities",visit1:"Visit",training1:"Training",comp1:"Competition",rolesHint:"Tap Copy users to team to add all users with their roles.",allAreas:"All regions",allOf:"All of",noMgr:"No country leader",mgrCleared:"Cleared — tap Save",editName:"Edit name",shownName:"Name shown in the app",nameNote:"This name stays fixed and won't be replaced by the Google account name at sign-in.",scopeAreaPh:"Sub-area (optional) — type or pick",scopeHow:"Pick the country (and region if needed) below, then tap Add place to save 👇",addScopeMore:"Add another place",scopeDup:"This place is already added",outScope:"This place is outside your access. Your access:",roleAreaL:"Sub-area leader",scopeArea:"Sub-area",scopeAllCountry:"Whole country (country leader)",scopeAllReg:"Whole region (region leader)",scopeRegOnly:"Leader of:",scopeAreaOnly:"Sub-area:",scopeBar:"Your access:",scopeBar2:"You see and edit your area's data only.",
  qVisited:"Visited this quarter",
  tTrain:"Training",tMeet:"Meetings",meetSub:"Awana meetings with leaders, parents and churches",addMeet:"Add meeting",editMeet:"Edit meeting",meetTitle:"Meeting name",meetDate:"Meeting date",meetType:"Meeting type",meetAtt:"Attendance",meetChurches:"Churches that attended",meetPhotos:"Meeting photos (up to 6)",noMeets:"No meetings yet",noMeetsHint:"Record the first meeting with date, place, churches, attendance and photos.",mt_leaders:"Club leaders meeting",mt_parents:"Parents meeting",mt_pastors:"Pastors & churches meeting",mt_intro:"Awana intro meeting",mt_team:"Team meeting",meetGoals:"Meeting purpose",meetGoalsHint:"(you can pick more than one)",mg_admin:"Administrative",mg_training:"Training",mg_followup:"Follow-up",mg_planning:"Planning",mg_other:"Other",mt_other:"Other meeting",kMeet:"meeting",tComp:"Competitions",compSub:"Awana competitions in every country and region",addComp:"Add competition",editComp:"Edit competition",compTitle:"Competition name",compDate:"Competition date",contestants:"Contestants",teamCount:"Team members",volCount:"Volunteers",compChurches:"Participating churches",compOtherCh:"Other churches not registered (one per line)",compPhotos:"Competition photos (up to 6)",noComps:"No competitions yet",noCompsHint:"Record the first competition with date, place, churches, numbers and photos.",noChurchesHere:"No registered churches here — type them below",churchesN:"Churches",kComp:"competition",goals:"Yearly goals",goalsSub:"Target vs achieved",setGoals:"Set goals",year:"Year",noGoals:"No goals set for this year",
@@ -833,18 +834,18 @@ async function syncLeaders(){if(leadersBusy||!isAdmin()||S.viewMode||!S.users.le
   finally{leadersBusy=false}}
 // مسؤول المنطقة يشوف اسمه هو بس (ومسؤولين المناطق الفرعية تحته)، مش مسؤول الدولة ولا باقي المناطق
 function myLeaderKeys(cid){return myScopes().filter(x=>x.c===cid&&x.r).map(x=>x.a?x.r+"|"+x.a+(x.m?"|"+x.m:""):x.r)}
-function mgrFor(c){if(scoped()){const L=c.leaders||{};const ks=myLeaderKeys(c.id);const n=ks.map(k=>L[k]&&L[k].n).filter(Boolean);return n.length?[...new Set(n)].join("، "):(ks.length?"":c.manager||"")}return c.manager||""}
-function leadersBox(c){let L=c.leaders||{};if(scoped()){const ks=myLeaderKeys(c.id);L=Object.fromEntries(Object.entries(L).filter(([k])=>ks.some(m=>k===m||k.startsWith(m+"|"))))}const regs=Object.keys(L).filter(k=>!k.includes("|"));if(!Object.keys(L).length)return"";
+function mgrFor(c){if(scopedV()){const L=c.leaders||{};const ks=myLeaderKeys(c.id);const n=ks.map(k=>L[k]&&L[k].n).filter(Boolean);return n.length?[...new Set(n)].join("، "):(ks.length?"":c.manager||"")}return c.manager||""}
+function leadersBox(c){let L=c.leaders||{};if(scopedV()){const ks=myLeaderKeys(c.id);L=Object.fromEntries(Object.entries(L).filter(([k])=>ks.some(m=>k===m||k.startsWith(m+"|"))))}const regs=Object.keys(L).filter(k=>!k.includes("|"));if(!Object.keys(L).length)return"";
   const ord=regOrder(c.id,new Set(Object.keys(L).map(k=>k.split("|")[0])));
   return `<div style="flex-basis:100%"><span class="k">${esc(t("regLeaders"))}</span><div class="ldrs">${ord.map(r=>{const subs=Object.keys(L).filter(k=>k.startsWith(r+"|"));
     return `<div class="ldr"><b>${esc(r)}</b>${L[r]?`<span>👤 ${esc(L[r].n)}</span>`:""}${subs.length?`<small>${subs.map(k=>`${esc(k.split("|").slice(1).join(" › "))}: ${esc(L[k].n)}`).join(" · ")}</small>`:""}</div>`}).join("")}</div></div>`}
 /* ---------- area buttons: pick a region / sub-area to see only its data ---------- */
-function effCountry(pref){if(pref)return pref;const cs=[...new Set(myScopes().map(x=>x.c))];if(scoped()&&cs.length===1)return cs[0];if(S.countries.length===1)return S.countries[0].id;return ""}
+function effCountry(pref){if(pref)return pref;const cs=[...new Set(myScopes().map(x=>x.c))];if(scopedV()&&cs.length===1)return cs[0];if(S.countries.length===1)return S.countries[0].id;return ""}
 function regionsFor(cid){const co=S.countries.find(c=>c.id===cid)||{};let regs=(co.regions||[]).slice();
   S.churches.forEach(h=>{if(h.countryId===cid&&h.region&&!regs.includes(h.region))regs.push(h.region)});
-  if(scoped()){const m=myScopes().filter(x=>x.c===cid);if(m.length&&!m.some(x=>!x.r))regs=regs.filter(r=>m.some(x=>x.r===r))}return regs}
+  if(scopedV()){const m=myScopes().filter(x=>x.c===cid);if(m.length&&!m.some(x=>!x.r))regs=regs.filter(r=>m.some(x=>x.r===r))}return regs}
 function areasFor(cid,r){const co=S.countries.find(c=>c.id===cid)||{};
-  if(scoped()){const m=myScopes().filter(x=>x.c===cid);if(m.length&&!m.some(x=>!x.r||(x.r===r&&!x.a)))return [...new Set(m.filter(x=>x.r===r&&x.a).map(x=>x.a))]}
+  if(scopedV()){const m=myScopes().filter(x=>x.c===cid);if(m.length&&!m.some(x=>!x.r||(x.r===r&&!x.a)))return [...new Set(m.filter(x=>x.r===r&&x.a).map(x=>x.a))]}
   const L=Object.keys(co.leaders||{}).filter(k=>k.startsWith(r+"|")).map(k=>k.split("|")[1]);
   return [...new Set((co.towns||[]).filter(x=>x.r===r).map(x=>x.n).concat(S.churches.filter(h=>h.countryId===cid&&h.region===r).map(h=>h.city)).concat(L).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
 function afOf(cid){const af=S.af&&S.af.c===cid?S.af:{c:cid,r:"",a:""};const regs=regionsFor(cid);return {c:cid,r:regs.length===1?regs[0]:af.r,a:af.a,regs}}
@@ -1225,7 +1226,8 @@ const nf=n=>Number(n||0).toLocaleString(S.lang==="ar"?"ar-EG":"en-US");
 const role=()=>S.me?S.me.role:"";
 const isAdmin=()=>role()==="admin";
 const canAll=()=>isAdmin();
-const seeAll=()=>isAdmin()||role()==="manager"||role()==="viewer"||role()==="accountant";
+const viewAllL=()=>role()==="leader"&&!!(S.me&&S.me.viewAll);
+const seeAll=()=>isAdmin()||role()==="manager"||role()==="viewer"||role()==="accountant"||viewAllL();
 const canFinRead=()=>isAdmin()||role()==="manager"||role()==="accountant";
 const canFinEdit=()=>!S.viewMode&&(isAdmin()||role()==="accountant");
 const canAdmin=()=>!S.viewMode&&isAdmin();
@@ -1240,6 +1242,8 @@ const myReg=()=>{const m=myScopes();return (m.length===1&&m[0].r)||""};
 const myArea=()=>{const m=myScopes();return (m.length===1&&m[0].a)||""};
 const myCenter=()=>{const m=myScopes();return (m.length===1&&m[0].m)||""};
 const scoped=()=>{const m=myScopes();return m.length>1||m.some(x=>x.r)||(role()==="leader"&&!!S.me&&Array.isArray(S.me.scopes)&&S.me.scopes.length>0)};
+// للعرض: مسؤول عنده «يشوف كل الدول» بيشوف كل حاجة، والتعديل بيفضل في نطاقه بس
+const scopedV=()=>scoped()&&!viewAllL();
 const matchScope=(x,o)=>o.countryId===x.c&&(!x.r||(o.region||"")===x.r)&&(!x.a||(o.area??o.city??"")===x.a)&&(!x.m||(o.center||"")===x.m);
 const inScope=o=>!!o&&myScopes().some(x=>matchScope(x,o));
 const canC=cid=>!S.viewMode&&(canAll()||(role()==="leader"&&!!cid&&myScopes().some(x=>x.c===cid&&!x.r)));
@@ -1385,7 +1389,7 @@ function vCountries(d){
   let h=`<div class="chips"><button class="chip" data-act="openCountry" data-id="">${esc(t("allCountries"))}</button>`+S.countries.map(x=>`<button class="chip ${x.id===c.id?"on":""}" data-act="openCountry" data-id="${x.id}" style="display:inline-flex;gap:6px;align-items:center">${flagOf(x,"sm")}${esc(cname(x))}</button>`).join("")+`</div>`;
   h+=`<section class="cband c${ci}"><div class="row"><div class="flagrow" style="flex:1">${c.flag?flagOf(c,"xl"):""}<div style="flex:1;min-width:160px"><div style="font-weight:700;opacity:.85;font-size:.85rem">${esc(t("country"))}</div><h2>${esc(cname(c))}</h2></div></div>
    ${canC(c.id)?`<div class="acts"><button class="icon" data-act="editCountry" data-id="${c.id}" aria-label="${esc(t("edit"))}">${I.edit}</button>${canAdmin()?`<button class="icon" data-act="del" data-kind="country" data-id="${c.id}" aria-label="${esc(t("del"))}" title="${esc(t("cascade"))}">${I.del}</button>`:""}</div>`:""}</div>
-   <div class="mgr">${c.manager&&!(scoped()&&myLeaderKeys(c.id).length)?`<div><span class="k">${esc(t("manager"))}</span><b>${esc(c.manager)}</b></div>${c.phone?`<div><span class="k">${esc(t("phone"))}</span>${phoneBits(c.phone,c.id)}</div>`:""}${c.email?`<div><span class="k">${esc(t("email"))}</span><span class="ltr">${esc(c.email)}</span></div>`:""}`:""}${leadersBox(c)}${c.notes?`<div style="flex-basis:100%"><span class="k">${esc(t("notes"))}</span>${esc(c.notes)}</div>`:""}</div>
+   <div class="mgr">${c.manager&&!(scopedV()&&myLeaderKeys(c.id).length)?`<div><span class="k">${esc(t("manager"))}</span><b>${esc(c.manager)}</b></div>${c.phone?`<div><span class="k">${esc(t("phone"))}</span>${phoneBits(c.phone,c.id)}</div>`:""}${c.email?`<div><span class="k">${esc(t("email"))}</span><span class="ltr">${esc(c.email)}</span></div>`:""}`:""}${leadersBox(c)}${c.notes?`<div style="flex-basis:100%"><span class="k">${esc(t("notes"))}</span>${esc(c.notes)}</div>`:""}</div>
    <div class="pills"><span class="num">${nf(s.churches)} ${esc(t("churches"))}</span><span class="num">${nf(s.clubs)} ${esc(t("clubs"))}</span><span class="num">${nf(s.kids)} ${esc(t("kids"))}</span><span class="num">${esc(t("coverage"))} ${nf(s.pct)}%</span></div></section>`;
   h+=growthPanel(c.id,["var(--blue)","var(--red)","var(--green)","var(--yellow)"][ci]);
   h+=goalPanel(c,d);
@@ -1660,7 +1664,7 @@ function vUsers(d){
   return h+`<div class="cards ucards">${list.map(card).join("")}</div>`+backupPanel()+photosPanel()+vLog();
 }
 function scopeEditor(u){const m=scopesOf(u);const dis=S.viewMode?"disabled":"";
-  return `<div class="schips">${m.length?m.map((x,i)=>`<span class="schip">${esc(scopeTxt(x))}<button type="button" data-act="rmScope" data-id="${u.id}" data-i="${i}" ${dis} aria-label="${esc(t("del"))}">${I.x}</button></span>`).join(""):`<small style="color:var(--yellow-ink,#b7791f);font-weight:700">${esc(t("scopeHow"))}</small>`}</div>
+  return `<label class="vachk"><input type="checkbox" data-uviewall="${u.id}" ${u.viewAll?"checked":""} ${dis}><span>👁 ${esc(t("viewAllLbl"))}</span><small class="muted">${esc(t("viewAllHint"))}</small></label><div class="schips">${m.length?m.map((x,i)=>`<span class="schip">${esc(scopeTxt(x))}<button type="button" data-act="rmScope" data-id="${u.id}" data-i="${i}" ${dis} aria-label="${esc(t("del"))}">${I.x}</button></span>`).join(""):`<small style="color:var(--yellow-ink,#b7791f);font-weight:700">${esc(t("scopeHow"))}</small>`}</div>
    <div class="ctl addscope" data-uid="${u.id}"><select class="as-c" ${dis} aria-label="${esc(t("country"))}"><option value="">${esc(t("pickCountry"))}</option>${S.countries.map(c=>`<option value="${c.id}">${esc(cname(c))}</option>`).join("")}</select>
    <select class="as-r" ${dis} hidden aria-label="${esc(t("scopeReg"))}"></select><input class="as-a" ${dis} hidden list="asl-${u.id}" placeholder="${esc(t("scopeAreaPh"))}" aria-label="${esc(t("scopeArea"))}" autocomplete="off"><datalist id="asl-${u.id}"></datalist>
    <button type="button" class="btn small green" data-act="addScope" data-id="${u.id}" ${dis}>${I.plus}${esc(t(m.length?"addScopeMore":"addScope"))}</button></div>`}
@@ -2282,7 +2286,7 @@ function rpSetPreset(R,p){R.preset=p;const td=today();const [y,m]=td.split("-").
   else if(p==="py"){R.from=(y-1)+"-01-01";R.to=(y-1)+"-12-31"}
   return R}
 function rpDefaults(){if(S.rep)return S.rep;const cs=[...new Set(myScopes().map(x=>x.c))];
-  return S.rep=rpSetPreset({cid:scoped()&&cs.length===1?cs[0]:(S.countries.length===1?S.countries[0].id:""),reg:"",aud:"board"},"q")}
+  return S.rep=rpSetPreset({cid:scopedV()&&cs.length===1?cs[0]:(S.countries.length===1?S.countries[0].id:""),reg:"",aud:"board"},"q")}
 function rpRegions(cid){if(!cid)return[];const co=S.countries.find(c=>c.id===cid)||{};return [...new Set((co.regions||[]).concat(S.churches.filter(c=>c.countryId===cid).map(c=>c.region)).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
 function rpPlaceTxt(R){return R.cid?cname(S.countries.find(c=>c.id===R.cid))+(R.reg?" › "+plEn(R.reg):""):t("rpAllME")}
 const pctCh=(a,b)=>!b?(a?null:0):Math.round((a-b)*100/b);
@@ -2418,13 +2422,13 @@ async function rpHTML(X,withPhotos){
 /* ---- صفحة التقارير ---- */
 let rpTok=0;
 function vReports(){
-  const R=rpDefaults();const cs=scoped()?myCountries():S.countries;
+  const R=rpDefaults();const cs=scopedV()?myCountries():S.countries;
   let h=`<div class="sec-head"><div><h2>${dots}${esc(t("tReports"))}</h2><p>${esc(t("rpSub"))}</p></div><div class="chips"><button class="btn" data-act="rpPdf">${I.dl}${esc(t("rpPdf"))}</button><button class="btn green" data-act="rpXlsx">${I.dl}${esc(t("rpXlsx"))}</button>${canAllV()?`<button class="btn ghost" data-act="enNames">🌐 ${esc(t("enNames"))}</button>`:""}</div></div>`;
   h+=`<div class="panel"><div class="fgrid" style="align-items:end">
     <div class="f"><label for="rpPreset">${esc(t("rpPeriod"))}</label><select id="rpPreset">${RP_PRESETS.map(k=>`<option value="${k}" ${R.preset===k?"selected":""}>${esc(t("rp_"+k))}</option>`).join("")}</select></div>
     <div class="f"><label for="rpFrom">${esc(t("rpFrom"))}</label><input id="rpFrom" type="date" value="${esc(R.from)}"></div>
     <div class="f"><label for="rpTo">${esc(t("rpTo"))}</label><input id="rpTo" type="date" value="${esc(R.to)}"></div>
-    <div class="f"><label for="rpCountry">${esc(t("country"))}</label><select id="rpCountry">${cs.length>1||!scoped()?`<option value="">${esc(t("rpAllME"))}</option>`:""}${cs.map(c=>`<option value="${c.id}" ${R.cid===c.id?"selected":""}>${esc(cname(c))}</option>`).join("")}</select></div>
+    <div class="f"><label for="rpCountry">${esc(t("country"))}</label><select id="rpCountry">${cs.length>1||!scopedV()?`<option value="">${esc(t("rpAllME"))}</option>`:""}${cs.map(c=>`<option value="${c.id}" ${R.cid===c.id?"selected":""}>${esc(cname(c))}</option>`).join("")}</select></div>
     ${R.cid?`<div class="f"><label for="rpRegion">${esc(t("region"))}</label><select id="rpRegion"><option value="">${esc(t("rpAllReg"))}</option>${rpRegions(R.cid).map(r=>`<option ${R.reg===r?"selected":""}>${esc(r)}</option>`).join("")}</select></div>`:""}
    </div>
    <div style="font-weight:700;margin:14px 0 8px">${esc(t("rpAud"))}</div>
@@ -2612,6 +2616,7 @@ document.addEventListener("change",e=>{
   const ug=e.target.closest&&e.target.closest("[data-ureg]");if(ug){setUser(ug.dataset.ureg,{region:ug.value,area:""});return}
   const ua=e.target.closest&&e.target.closest("[data-uarea]");if(ua){setUser(ua.dataset.uarea,{area:ua.value});return}
   const ur=e.target.closest&&e.target.closest("[data-urole]");if(ur){setUser(ur.dataset.urole,{role:ur.value});return}
+  const uva=e.target.closest&&e.target.closest("[data-uviewall]");if(uva){setUser(uva.dataset.uviewall,{viewAll:uva.checked});return}
   const uc=e.target.closest&&e.target.closest("[data-ucountry]");if(uc){setUser(uc.dataset.ucountry,{countryId:uc.value,region:"",area:"",scopes:uc.value?[uc.value]:[],scopeCountries:uc.value?[uc.value]:[]});return}
   if(e.target.id==="restoreFile"&&e.target.files[0]){restorePick(e.target.files[0]);e.target.value="";return}if(e.target.id==="fQtr"){S.qtr=e.target.value;render();return}if(e.target.id==="fMonth"){S.finMonth=e.target.value;render();return}if(e.target.id==="fYear"){S.gYear=+e.target.value;render();return}const m={fCountry:"country",fStatus:"status",fProg:"program"}[e.target.id];if(m){S.vf[m]=e.target.value;render()}});
 let qT;document.addEventListener("input",e=>{if(e.target.id==="rolesQ"){S.rolesQ=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=$("rolesQ");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},250);return}if(e.target.id==="fQ"){S.vf.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=$("fQ");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},250)}});
@@ -2819,13 +2824,13 @@ function stopData(){dataUnsubs.forEach(f=>{try{f()}catch(e){}});dataUnsubs=[];S.
 function subscribe(name){
   const done=()=>{S.loaded[name]=true;if(COLS.every(k=>S.loaded[k])){S.loaded.ready=true;syncScopes();autoConvertPlans()}render()};
   let qs=[db.collection(name)];const sc=myScopes();
-  if(scoped()&&name!=="countries"&&name!=="resources"){
+  if(scopedV()&&name!=="countries"&&name!=="resources"){
     if(["churches","clubs","visits","plans","trainings","competitions","meetings","prayers"].includes(name))qs=sc.map(x=>{let q=db.collection(name).where("countryId","==",x.c);if(x.r){q=q.where("region","==",x.r);if(x.a){q=q.where("area","==",x.a);if(x.m)q=q.where("center","==",x.m)}}return q});
     else qs=[...new Set(sc.map(x=>x.c))].map(c=>db.collection(name).where("countryId","==",c));}
   const parts=qs.map(()=>null);
   const merge=()=>{if(!parts.every(Boolean))return;const m={};parts.forEach(p=>p.forEach(x=>m[x.id]=x));let a=Object.values(m);
-    if(name==="countries"&&scoped())a=a.filter(c=>sc.some(x=>x.c===c.id));
-    if(scoped()&&["churches","clubs","visits","plans","trainings","competitions","meetings","prayers"].includes(name))a=a.filter(o=>inScope(o));S[name]=a;done()};
+    if(name==="countries"&&scopedV())a=a.filter(c=>sc.some(x=>x.c===c.id));
+    if(scopedV()&&["churches","clubs","visits","plans","trainings","competitions","meetings","prayers"].includes(name))a=a.filter(o=>inScope(o));S[name]=a;done()};
   qs.forEach((q,i)=>dataUnsubs.push(q.onSnapshot(snap=>{parts[i]=snap.docs.map(x=>Object.assign({id:x.id},x.data()));merge()},err=>{console.error(name,err);parts[i]=parts[i]||[];merge()})));
 }
 // يكتب المنطقة والمنطقة الفرعية على النوادي والزيارات والخطط القديمة (علشان صلاحيات مسؤولي المناطق)
@@ -2966,7 +2971,7 @@ function boot(){
       const d=sn.data()||{};S.me=Object.assign({id:u.uid,email:u.email},d);const r=d.role;
       const ok=r==="admin"||r==="manager"||r==="accountant"||r==="leader"||r==="viewer";
       S.auth=ok?"in":r==="disabled"?"disabled":"pending";
-      const sk=(d.countryId||"")+"|"+(d.region||"")+"|"+(d.area||"")+"|"+(d.scopes||[]).join(",");
+      const sk=(d.countryId||"")+"|"+(d.region||"")+"|"+(d.area||"")+"|"+(d.scopes||[]).join(",")+"|"+(d.viewAll?"V":"");
       if(ok){if(!S.subscribed||S.dataRole!==r||S.dataScope!==sk){S.dataScope=sk;startData()}}else stopData();
       render();
     },e=>{console.error(e);S.auth="error";S.authErr=e.code||"";render()});
