@@ -2144,7 +2144,7 @@ function enView(X){if(!enOn())return X;
     V:X.cur.V.map(v=>Object.assign({},v,{visitor:psEn(v.visitor)})),TR:X.cur.TR.map(x=>Object.assign(pl(x),{trainer:psEn(x.trainer)})),MT:X.cur.MT.map(pl),CP:X.cur.CP.map(pl)});
   return Object.assign({},X,{d,cur,clubs:X.clubs.map(LC),stale:X.stale.map(row),untr:X.untr.map(row),paused:X.paused.map(row),gaps:X.gaps.map(row),
     noClub:X.noClub.map(r=>Object.assign({},r,{ch:CH[r.ch.id]||L(r.ch)})),breakdown:X.lvl==="country"?X.breakdown:X.breakdown.map(b=>Object.assign({},b,{n:plEn(b.n)})),
-    team:X.team.map(x=>Object.assign({},x,{p:Object.assign({},x.p,{name:psEn(x.p.name),role:x.p.role&&hasAr(x.p.role)?(S.peopleEn[nName(x.p.role)]||translit(x.p.role)):x.p.role})})),plans:X.plans.map(p=>Object.assign({},p,{visitor:psEn(p.visitor)}))})}
+    team:X.team.map(x=>Object.assign({},x,{p:Object.assign({},x.p,{name:psEn(x.p.name),role:x.p.role&&hasAr(x.p.role)?(S.peopleEn[nName(x.p.role)]||translit(x.p.role)):x.p.role})})),plans:X.plans.map(p=>Object.assign({},p,{visitor:psEn(p.visitor)})),newCh:(X.newCh||[]).map(r=>Object.assign({},r,{ch:CH[r.ch.id]||L(r.ch),leaders:r.leaders.map(psEn)}))})}
 
 /* ---- أداة ترجمة الأسماء (للأدمن): تنزيل Excel ← ترجمة ← رفع ---- */
 function enCollect(){
@@ -2259,7 +2259,7 @@ Object.assign(T.ar,{tReports:"التقارير",rpSub:"اختار الفترة �
  rpNoVisit:"ما اتزارش خالص",rpDays:"يوم",rpLastV:"آخر زيارة",rpMissing:"الناقص",gPhone:"تليفون",gKids:"عدد الأطفال",gTime:"ميعاد النادي",gServ:"عدد الخدام",gLeader:"اسم المسؤول",gPlace:"المنطقة/المدينة",
  rpTeam:"نشاط الفريق في الفترة",rpTotal:"الإجمالي",rpPlans:"زيارات مخططة (الـ ٣٠ يوم الجايين)",rpNone:"مفيش",rpAllGood:"كله تمام 👌",rpMore:"وكمان",
  rpSummary:"الملخص",rpMetric:"البند",rpCur:"الفترة دي",rpPrev:"الفترة اللي قبلها",rpChange:"التغيير",rpPhotosNote:"صور القصص بتظهر في الـ PDF",rpPeriodL:"الفترة",rpPlaceL:"المكان",rpDaysSince:"أيام من آخر زيارة",
- rpActClubs:"نوادي نشطة",rpPastor:"القسيس",rpPausedS:"متوقفة",rpNoClub:"كنائس من غير نادي نشط",rpNoClubS:"من غير نادي نشط",rpReason:"السبب",rsNone:"مفيش نادي متسجل",rsPaused:"كل نواديها متوقفة",rpPausedSh:"نوادي متوقفة",rpFollowB:"للمتابعة",rpStaleSh:"محتاج زيارة",rpUntrSh:"محتاج تدريب",rpGapsSh:"بيانات ناقصة",rpTeamSh:"نشاط الفريق",rpCity:"المدينة"});
+ rpActClubs:"نوادي نشطة",rpTrSec:"التدريب",rpTrainees:"عدد المتدربين",rpTrCh:"كنائس اتدربت",rpTrN:"عدد التدريبات",rpTrByProg:"التدريب حسب البرنامج",rpProg:"البرنامج",rpNewSec:"الكنائس الجديدة",rpNewCl:"نوادي في الكنائس الجديدة",rpNewKids:"أطفال في الكنائس الجديدة",rpNewLead:"قادة في الكنائس الجديدة",rpNewServ:"خدام في الكنائس الجديدة",rpAddedOn:"اتضافت",rpLeadersN:"القادة",rpTrHint:"المتدربين = عدد الحضور المكتوب في التدريب، ولو مش مكتوب = عدد النوادي والأسماء اللي حضرت",rpPastor:"القسيس",rpPausedS:"متوقفة",rpNoClub:"كنائس من غير نادي نشط",rpNoClubS:"من غير نادي نشط",rpReason:"السبب",rsNone:"مفيش نادي متسجل",rsPaused:"كل نواديها متوقفة",rpPausedSh:"نوادي متوقفة",rpFollowB:"للمتابعة",rpStaleSh:"محتاج زيارة",rpUntrSh:"محتاج تدريب",rpGapsSh:"بيانات ناقصة",rpTeamSh:"نشاط الفريق",rpCity:"المدينة"});
 Object.assign(T.en,{tReports:"Reports",rpSub:"Pick the period, place and report type, preview it here, then download PDF or Excel",
  rpPeriod:"Period",rpPlace:"Place",rpAud:"Report type",rpFrom:"From",rpTo:"To",rpAllME:"Whole Middle East",rpAllReg:"All regions",
  rp_m:"This month",rp_pm:"Last month",rp_q:"This quarter",rp_pq:"Last quarter",rp_y:"This year",rp_py:"Last year",rp_c:"Custom dates",
@@ -2272,7 +2272,7 @@ Object.assign(T.en,{tReports:"Reports",rpSub:"Pick the period, place and report 
  rpNoVisit:"never visited",rpDays:"days",rpLastV:"Last visit",rpMissing:"Missing",gPhone:"phone",gKids:"children count",gTime:"club time",gServ:"servants",gLeader:"leader name",gPlace:"region/city",
  rpTeam:"Team activity in the period",rpTotal:"Total",rpPlans:"Planned visits (next 30 days)",rpNone:"None",rpAllGood:"All good 👌",rpMore:"and",
  rpSummary:"Summary",rpMetric:"Item",rpCur:"This period",rpPrev:"Previous period",rpChange:"Change",rpPhotosNote:"Story photos appear in the PDF",rpPeriodL:"Period",rpPlaceL:"Place",rpDaysSince:"Days since last visit",
- rpActClubs:"Active clubs",rpPastor:"Pastor",rpPausedS:"paused",rpNoClub:"Churches with no active club",rpNoClubS:"with no active club",rpReason:"Reason",rsNone:"no club registered",rsPaused:"all clubs paused",rpPausedSh:"Paused clubs",rpFollowB:"For follow-up",rpStaleSh:"Needs visit",rpUntrSh:"Needs training",rpGapsSh:"Missing data",rpTeamSh:"Team activity",rpCity:"City"});
+ rpActClubs:"Active clubs",rpTrSec:"Training",rpTrainees:"Trainees",rpTrCh:"Churches trained",rpTrN:"Trainings",rpTrByProg:"Training by program",rpProg:"Program",rpNewSec:"New churches",rpNewCl:"Clubs in new churches",rpNewKids:"Children in new churches",rpNewLead:"Leaders in new churches",rpNewServ:"Servants in new churches",rpAddedOn:"Added",rpLeadersN:"Leaders",rpTrHint:"Trainees = attendance entered on the training; if empty, the number of clubs and names that attended",rpPastor:"Pastor",rpPausedS:"paused",rpNoClub:"Churches with no active club",rpNoClubS:"with no active club",rpReason:"Reason",rsNone:"no club registered",rsPaused:"all clubs paused",rpPausedSh:"Paused clubs",rpFollowB:"For follow-up",rpStaleSh:"Needs visit",rpUntrSh:"Needs training",rpGapsSh:"Missing data",rpTeamSh:"Team activity",rpCity:"City"});
 const EXCELJS_URL="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";
 const RP_PRESETS=["m","pm","q","pq","y","py","c"],RP_AUD=["board","field","country"];
 const dayDiff=(a,b)=>Math.round((Date.parse(b+"T12:00:00Z")-Date.parse(a+"T12:00:00Z"))/864e5);
@@ -2305,8 +2305,15 @@ function rpData(){
     const NC=churches.filter(c=>c.createdAt&&inR(isoDay(c.createdAt),a,b));
     const PR=S.prayers.filter(x=>inP(x)&&inR(x.date,a,b));
     const vis=new Set(V.map(v=>v.clubId));
-    return {V,TR,MT,CP,ST,NC,PR,vis,visited:act.filter(c=>vis.has(c.id)).length,trAtt:TR.reduce((s,x)=>s+(+(x.attendees??x.count)||0),0),mtAtt:MT.reduce((s,x)=>s+(+x.attendees||0),0),cpCont:CP.reduce((s,x)=>s+(+x.contestants||0),0)}};
+    const trCh=new Set();TR.forEach(x=>(x.clubIds||[]).forEach(id=>{const c=S.clubs.find(z=>z.id===id);if(c&&c.churchId)trCh.add(c.churchId)}));
+    const ncCl=NC.flatMap(ch=>(d.clubsByChurch[ch.id]||[]).filter(active));
+    const ncKids=ncCl.reduce((s,c)=>s+(+c.kids||0),0),ncLead=ncCl.filter(c=>(c.leader||"").trim()).length,ncServ=ncCl.reduce((s,c)=>s+(+c.servants||0),0);
+    return {V,TR,MT,CP,ST,NC,PR,vis,trCh,trChN:trCh.size,ncCl:ncCl.length,ncKids,ncLead,ncServ,visited:act.filter(c=>vis.has(c.id)).length,trAtt:TR.reduce((s,x)=>s+(+(x.attendees??x.count)||0),0),mtAtt:MT.reduce((s,x)=>s+(+x.attendees||0),0),cpCont:CP.reduce((s,x)=>s+(+x.contestants||0),0)}};
   const cur=per(R.from,R.to),prev=per(pF,pT);
+  const trAttOf=x=>+(x.attendees??x.count)||0;
+  const trProg=(()=>{const m={};const add=(L,key)=>L.forEach(x=>{const k=x.program||"";const o=m[k]=m[k]||{k,n:progName(k)||t("general"),c:0,a:0,ch:new Set(),pc:0,pa:0};if(key==="cur"){o.c++;o.a+=trAttOf(x);(x.clubIds||[]).forEach(id=>{const cl=S.clubs.find(z=>z.id===id);if(cl&&cl.churchId)o.ch.add(cl.churchId)})}else{o.pc++;o.pa+=trAttOf(x)}});
+    add(cur.TR,"cur");add(prev.TR,"prev");return Object.values(m).map(o=>Object.assign(o,{chN:o.ch.size,n:o.k?progName(o.k):t("general")})).sort((a,b)=>b.c-a.c||b.a-a.a)})();
+  const newCh=cur.NC.map(ch=>{const cl=(d.clubsByChurch[ch.id]||[]).filter(active);return {ch,cl:cl.length,kids:cl.reduce((s,c)=>s+(+c.kids||0),0),lead:cl.filter(c=>(c.leader||"").trim()).length,serv:cl.reduce((s,c)=>s+(+c.servants||0),0),leaders:cl.map(c=>c.leader).filter(Boolean),progs:[...new Set(cl.map(c=>progName(c.program)))],date:isoDay(ch.createdAt)}}).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   const kids=act.reduce((s,c)=>s+(+c.kids||0),0),serv=act.reduce((s,c)=>s+(+c.servants||0),0);
   const cov=act.length?Math.round(cur.visited*100/act.length):0;
   // الزيارات كل شهر (آخر ١٢ شهر في الفترة)
@@ -2343,7 +2350,7 @@ function rpData(){
       mt=cur.MT.filter(x=>(x.teamIds||[]).includes(p.id)).length,cp=cur.CP.filter(x=>(x.teamIds||[]).includes(p.id)).length;
     return {p,v,tr,mt,cp,tot:v+tr+mt+cp}}).filter(x=>x.tot).sort((a,b)=>b.tot-a.tot);
   const td=today();const plans=S.plans.filter(p=>chIds.has(p.churchId)&&p.date>=td&&p.date<=addDays(td,30)).sort((a,b)=>a.date.localeCompare(b.date));
-  return {R,d,cur,prev,pF,pT,churches,clubs,act,kids,serv,cov,mVis,kq,progs,goals,lvl,breakdown,stale,untr,paused,noClub,gaps,team,plans};
+  return {R,d,cur,prev,pF,pT,churches,clubs,act,kids,serv,cov,mVis,kq,progs,goals,lvl,breakdown,stale,untr,paused,noClub,gaps,team,plans,trProg,newCh};
 }
 
 /* ---- عناصر التقرير (HTML بستايل inline علشان يطلع زي ما هو في الـ PDF) ---- */
@@ -2372,6 +2379,12 @@ async function rpHTML(X,withPhotos){
   b+=rpH2(t("rpAct"),RC.green)+`<div style="font-size:11.5px;color:${RC.mut};margin:-4px 0 8px">${esc(t("rpVsPrev"))}: ${fmtDate(X.pF)} – ${fmtDate(X.pT)}</div>`+
     rpGrid(4,rpStat(cur.V.length,t("visits"),cur.V.length,prev.V.length)+rpStat(cur.visited,t("rpVisited"),cur.visited,prev.visited)+rpStat(cur.TR.length,t("tTrain"),cur.TR.length,prev.TR.length)+rpStat(cur.MT.length,t("tMeet"),cur.MT.length,prev.MT.length)+
       rpStat(cur.CP.length,t("tComp"),cur.CP.length,prev.CP.length)+rpStat(cur.NC.length,t("rpNewCh"),cur.NC.length,prev.NC.length)+rpStat(cur.trAtt+cur.mtAtt,t("rpTrAtt")+" + "+t("rpMtAtt"),cur.trAtt+cur.mtAtt,prev.trAtt+prev.mtAtt)+rpStat(cur.ST.length,t("rpStories"),cur.ST.length,prev.ST.length));
+  // التدريب: الإجماليات + حسب كل برنامج
+  b+=rpH2(t("rpTrSec"),RC.green)+rpGrid(3,rpStat(cur.TR.length,t("rpTrN"),cur.TR.length,prev.TR.length)+rpStat(cur.trAtt,t("rpTrainees"),cur.trAtt,prev.trAtt)+rpStat(cur.trChN,t("rpTrCh"),cur.trChN,prev.trChN));
+  if(X.trProg.length){b+=`<div class="avoid" style="font-weight:700;font-size:13px;margin:12px 0 6px;color:${RC.green}">🎓 ${esc(t("rpTrByProg"))}</div>`+rpTable([t("rpProg"),t("rpTrN"),t("rpTrainees"),t("rpTrCh")],X.trProg.map(o=>[`<b>${esc(o.n)}</b>`,`${nf(o.c)} <span style="color:${RC.mut};font-size:10px">(${nf(o.pc)})</span>`,`${nf(o.a)} <span style="color:${RC.mut};font-size:10px">(${nf(o.pa)})</span>`,nf(o.chN)]).concat([[`<b>${esc(t("rpTotal"))}</b>`,`<b>${nf(cur.TR.length)}</b>`,`<b>${nf(cur.trAtt)}</b>`,`<b>${nf(cur.trChN)}</b>`]]))+`<div style="font-size:10.5px;color:${RC.mut};margin-top:4px">${esc(t("rpVsPrev"))}: (${esc(t("rpPrev"))}) · ${esc(t("rpTrHint"))}</div>`}
+  // الكنائس الجديدة
+  b+=rpH2(t("rpNewSec"),RC.red)+rpGrid(5,rpStat(cur.NC.length,t("rpNewSec"),cur.NC.length,prev.NC.length)+rpStat(cur.ncCl,t("clubs"),cur.ncCl,prev.ncCl)+rpStat(cur.ncKids,t("kids"),cur.ncKids,prev.ncKids)+rpStat(cur.ncLead,t("rpLeadersN"),cur.ncLead,prev.ncLead)+rpStat(cur.ncServ,t("rpServ"),cur.ncServ,prev.ncServ));
+  if(X.newCh.length){const lim=aud==="board"?15:200;b+=`<div style="height:8px"></div>`+rpTable([t("churchName"),t("rpAddedOn"),t("program"),t("clubs"),t("kids"),t("rpLeadersN"),t("rpServ")],X.newCh.slice(0,lim).map(r=>[`<b>${esc(r.ch.name||"")}</b><div style="color:${RC.mut};font-size:10px">${esc(placeTxt(r.ch))}</div>`,fmtDate(r.date),esc(r.progs.join("، ")||"—"),nf(r.cl),nf(r.kids),aud==="board"?nf(r.lead):`${nf(r.lead)}${r.leaders.length?`<div style="color:${RC.mut};font-size:10px">${esc(r.leaders.join("، "))}</div>`:""}`,nf(r.serv)]),1)+(X.newCh.length>lim?`<div style="font-size:11px;color:${RC.mut};margin-top:4px">${esc(t("rpMore"))} ${nf(X.newCh.length-lim)}…</div>`:"")}
   // ٣) رسوم
   if(aud!=="field"){
     b+=`<div class="avoid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">`+
@@ -2490,11 +2503,13 @@ async function rpXlsx(){toast(t("preparing"));try{await loadScript(EXCELJS_URL)}
     [[t("churches"),X.churches.length],[t("rpNoClub"),X.noClub.length],[t("rpActClubs"),X.act.length],[t("rpPausedSh"),X.paused.length],[t("kids"),X.kids],[t("rpServ"),X.serv]].forEach(r=>ws0.addRow(r));
     const cr=ws0.addRow([t("coverage"),X.act.length?X.cov/100:0]);cr.getCell(2).numFmt="0%";ws0.addRow([]);
     const h2=ws0.addRow([t("rpMetric"),t("rpCur"),t("rpPrev"),t("rpChange")]);h2.font={bold:true,color:{argb:"FFFFFFFF"}};h2.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0057A8"}};
-    [[t("visits"),cur.V.length,prev.V.length],[t("rpVisited"),cur.visited,prev.visited],[t("trainings"),cur.TR.length,prev.TR.length],[t("rpTrAtt"),cur.trAtt,prev.trAtt],[t("tMeet"),cur.MT.length,prev.MT.length],[t("rpMtAtt"),cur.mtAtt,prev.mtAtt],[t("tComp"),cur.CP.length,prev.CP.length],[t("rpCont"),cur.cpCont,prev.cpCont],[t("rpNewCh"),cur.NC.length,prev.NC.length],[t("rpStories"),cur.ST.length,prev.ST.length]]
+    [[t("visits"),cur.V.length,prev.V.length],[t("rpVisited"),cur.visited,prev.visited],[t("trainings"),cur.TR.length,prev.TR.length],[t("rpTrAtt"),cur.trAtt,prev.trAtt],[t("tMeet"),cur.MT.length,prev.MT.length],[t("rpMtAtt"),cur.mtAtt,prev.mtAtt],[t("tComp"),cur.CP.length,prev.CP.length],[t("rpCont"),cur.cpCont,prev.cpCont],[t("rpTrCh"),cur.trChN,prev.trChN],[t("rpNewCh"),cur.NC.length,prev.NC.length],[t("rpNewCl"),cur.ncCl,prev.ncCl],[t("rpNewKids"),cur.ncKids,prev.ncKids],[t("rpNewLead"),cur.ncLead,prev.ncLead],[t("rpNewServ"),cur.ncServ,prev.ncServ],[t("rpStories"),cur.ST.length,prev.ST.length]]
       .forEach(([l,a,b2])=>{const r=ws0.addRow([l,a,b2,b2?(a-b2)/b2:null]);r.getCell(4).numFmt="0%"});
     if(X.goals){ws0.addRow([]);const gh=ws0.addRow([t("rpGoals")+" "+R.to.slice(0,4),t("achieved"),t("goals"),"%"]);gh.font={bold:true,color:{argb:"FF0057A8"}};
       const g=X.goals;[[t("gChurches"),g.churches],[t("gClubs"),g.clubs],[t("gKids"),g.kids]].forEach(([l,[a,b2]])=>{const r=ws0.addRow([l,a,b2,b2?a/b2:null]);r.getCell(4).numFmt="0%"})}
     // التوزيع
+    sheet(t("rpTrByProg"),[[t("rpProg"),18],[t("rpTrN"),12],[t("rpTrainees"),12],[t("rpTrCh"),12],[t("rpTrN")+" ("+t("rpPrev")+")",14],[t("rpTrainees")+" ("+t("rpPrev")+")",14]],X.trProg.map(o=>[o.n,o.c,o.a,o.chN,o.pc,o.pa]).concat([[t("rpTotal"),cur.TR.length,cur.trAtt,cur.trChN,prev.TR.length,prev.trAtt]]));
+    sheet(t("rpNewSec"),[[t("churchName"),26],[t("country"),12],[t("region"),14],[t("city"),14],[t("rpAddedOn"),12,"d"],[t("program"),18],[t("clubs"),8],[t("kids"),8],[t("rpLeadersN"),8],[t("rpServ"),8],[t("leader"),30]],X.newCh.map(r=>[r.ch.name||"",cname(d.C[r.ch.countryId]),r.ch.region||"",r.ch.city||"",D8(r.date),r.progs.join("، "),r.cl,r.kids,r.lead,r.serv,r.leaders.join("، ")]));
     sheet(t("rpBreak"),[[{country:t("country"),region:t("region"),city:t("rpCity")}[X.lvl],22],[t("churches"),10],[t("rpActClubs"),10],[t("rpPausedSh"),10],[t("kids"),10],[t("rpServ"),10],[t("visits"),10],[t("coverage"),10,"p"]],X.breakdown.map(x=>[x.n,x.ch,x.cl,x.pz,x.kids,x.serv,x.v,x.pct/100]));
     // النوادي
     sheet(t("clubs"),[[t("country"),14],[t("region"),14],[t("city"),14],[t("churchName"),24],[t("program"),14],[t("leader"),20],[t("phone"),16],[t("kidsCount"),10],[t("servants"),10],[t("meetWhen"),16],[t("clubStatus"),10],[t("rpLastV"),12,"d"],[t("rpDaysSince"),12],[t("visits")+" ("+t("rpPeriodL")+")",12]],
