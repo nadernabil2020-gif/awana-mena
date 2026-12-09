@@ -520,6 +520,77 @@ body.gs-on{overflow:hidden}
 #report .rstripe i:nth-child(1){background:#5ea8f0}#report .rstripe i:nth-child(2){background:#e0262d}#report .rstripe i:nth-child(3){background:#3f9b2c}#report .rstripe i:nth-child(4){background:#f7b500}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .newb{display:inline-block;font-size:11px;font-weight:700;background:#fff4d6;color:#a15c00;border:1px solid #f5c26b;border-radius:999px;padding:1px 8px;vertical-align:middle}
+/* التابات (v83): أصغر وكلها ظاهرة — على اللاب بتنزل سطرين لو محتاجة، وعلى الموبايل سحب بحواف باهتة */
+.tabs{gap:3px;padding-bottom:10px}
+.tab{padding:6px 11px;font-size:.84rem;gap:6px;font-weight:700;transition:background .15s,color .15s}
+.tab i{width:8px;height:8px}
+@media (min-width:761px){.tabs{flex-wrap:wrap;justify-content:center;overflow:visible;row-gap:4px}}
+@media (max-width:760px){.tabs{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);scroll-padding-inline:24px}.tab{padding:6px 10px;font-size:.8rem}}
+/* ===== v84: شكل عام ===== */
+:root{--r:14px}
+.panel{border-width:1px;box-shadow:var(--shadow);padding:18px 20px}
+main#main{row-gap:22px}
+.btn{border-radius:11px;padding:9px 16px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--raise)}
+.sec-head{margin-bottom:12px}
+/* تابات فرعية */
+.subtabs{display:flex;gap:4px;padding:4px;background:var(--raise);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;margin:0 auto 4px}
+.subtabs button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:.88rem;padding:7px 16px;border-radius:999px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
+.subtabs button i{width:8px;height:8px;border-radius:50%}
+.subtabs button[aria-selected="true"]{background:var(--surface);box-shadow:var(--shadow);color:var(--blue)}
+/* الهيدر: الأزرار الثانوية جوه «القائمة» */
+.tools #btnInstall,.tools #btnLayout,.tools #btnView,.tools #btnLang,.tools #btnTheme,.tools #btnExport{display:none!important}
+.menu button.hm{flex-direction:row;align-items:center;gap:10px}
+.menu button.hm .lbl{display:inline!important}.menu button.hm .short{display:none!important}
+.menu button.hm svg{width:18px;height:18px;flex:none}
+/* شريط النهارده */
+.dash{display:grid;gap:8px}
+.dashH{font-weight:800;font-size:.95rem;color:var(--muted);margin-top:4px}
+.dsrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.dsi{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r);padding:12px 14px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow);font:inherit;transition:transform .12s}
+.dsi:hover{transform:translateY(-2px)}
+.dsi b{font-size:1.6rem;line-height:1.1;font-weight:800}
+.dsi span{font-size:.82rem;color:var(--muted);font-weight:600}
+.dsi.warn{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}.dsi.warn b{color:var(--red)}
+.dsi.ok b{color:var(--green)}
+/* شريط الموبايل تحت */
+.bnav{display:none}
+.moreSheet[hidden]{display:none}
+.moreSheet{position:fixed;inset:0;z-index:60}
+.msBack{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.msBox{position:absolute;inset-inline:0;bottom:0;background:var(--surface);color:var(--ink);border-radius:20px 20px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.3);max-height:75vh;overflow:auto}
+.msHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:1.05rem}
+.msGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.msGrid button{border:1px solid var(--line);background:var(--raise);color:var(--ink);font:inherit;font-weight:700;padding:14px 12px;border-radius:14px;display:flex;gap:9px;align-items:center;cursor:pointer;text-align:start}
+.msGrid button.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}
+.msGrid i{width:10px;height:10px;border-radius:50%;flex:none}
+@media (max-width:760px){
+  .bnav:not([hidden]){display:flex;position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px -10px rgba(0,0,0,.35);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .bnav button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:.68rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:12px;cursor:pointer;min-width:0}
+  .bnav button span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .bnav .bi{font-size:1.25rem;line-height:1.2;position:relative}
+  .bnav .bi em{position:absolute;top:-4px;inset-inline-end:-10px;background:var(--red);color:#fff;font-style:normal;font-size:.6rem;border-radius:999px;padding:0 5px}
+  .bnav button[aria-selected="true"]{color:var(--blue);background:var(--blue-soft)}
+  #tabs{display:none}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .subtabs{width:100%;justify-content:center}
+  .dsrow{grid-template-columns:repeat(2,1fr)}
+}
+/* الكلمة اللي فوق أصغر */
+.hero{padding:20px 24px;border-radius:20px}.hero p{font-size:clamp(1.1rem,2.6vw,1.55rem);line-height:1.55;max-width:42ch}.hero .splash{max-height:120px}
+@media (max-width:760px){.hero{padding:16px 18px}.hero p{font-size:1.08rem}.hero .splash{display:none}}
+/* الوضع الليلي: ألوان أهدى */
+:root[data-theme="dark"]{--yellow:#e8b730;--red:#e0565a;--green:#47a336;--yellow-soft:#2e260f;--red-soft:#33191b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--yellow:#e8b730;--red:#e0565a;--green:#47a336;--yellow-soft:#2e260f;--red-soft:#33191b}}
+:root[data-theme="dark"] .bkbar{background:var(--yellow-soft);color:#f3d27a;border:1px solid #5a4a17}
+:root[data-theme="dark"] .smt thead th,:root[data-theme="dark"] .smt th,:root[data-theme="dark"] .smt tr.sub td{background:#c9a62a!important;color:#1a1400!important}
+:root[data-theme="dark"] .smt tr.rg td{background:#17304f;color:#cfe3ff}
+:root[data-theme="dark"] .smt tr.rsub td{background:#3d3612;color:#f6e7a6}
+:root[data-theme="dark"] .smt tr.grand td{background:#2f9e57;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bkbar{background:var(--yellow-soft);color:#f3d27a;border:1px solid #5a4a17}
+ :root:not([data-theme="light"]) .smt thead th,:root:not([data-theme="light"]) .smt th,:root:not([data-theme="light"]) .smt tr.sub td{background:#c9a62a!important;color:#1a1400!important}
+ :root:not([data-theme="light"]) .smt tr.rg td{background:#17304f;color:#cfe3ff}:root:not([data-theme="light"]) .smt tr.rsub td{background:#3d3612;color:#f6e7a6}:root:not([data-theme="light"]) .smt tr.grand td{background:#2f9e57;color:#fff}}
 </style>
 </head>
 <body>
@@ -541,6 +612,7 @@ body.gs-on{overflow:hidden}
         <button class="ibtn" id="btnLang" type="button"></button>
         <button class="ibtn" id="btnTheme" type="button"></button>
         <button class="ibtn bell" id="btnBell" type="button"></button>
+        <button class="ibtn" id="btnMore" type="button"></button>
         <button class="ibtn me" id="btnMe" type="button"></button>
       </div>
     </div>
@@ -549,6 +621,7 @@ body.gs-on{overflow:hidden}
   <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </header>
 <div class="menuHost" id="menuHost" hidden><div class="menu" id="exportMenu"></div></div>
+<nav class="bnav" id="bnav" hidden></nav><div class="moreSheet" id="moreSheet" hidden></div>
 <main id="main" hidden><div class="loading">…</div></main>
 <footer class="foot" id="appFoot" hidden><div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span id="footVerse"></span></footer>
 <div id="modalRoot"></div>
@@ -744,11 +817,11 @@ en:{title:"Awana Middle East",brandName:"Middle East",sub:"Clubs, churches and v
  androidS:["Open the app link in Chrome","Tap the ⋮ menu","Choose “Install app” or “Add to Home screen”"],
  laptopS:["Open the app link in Chrome or Edge","Click the install icon at the end of the address bar (or ⋮ menu → Install Awana)","Click “Install”"]}
 };
-const P_DEFAULT=[{k:"hekaya",ar:"عيش الحكاية",en:"Live the Story"},{k:"saoun",ar:"الساعون",en:"Al-Saoun"},{k:"kidzo",ar:"كيدزو",en:"Kidzo"},{k:"mothers",ar:"نادي أوانا للأمهات",en:"Awana Mothers Club"},{k:"youth",ar:"نادي الشبيبة",en:"Youth Club"},{k:"cubbies",ar:"كوبيز",en:"Cubbies"},{k:"sparks",ar:"سبارك",en:"Sparks"},{k:"trek",ar:"تريك",en:"Trek"},{k:"journey",ar:"جيرني",en:"Journey"},{k:"happyhome",ar:"نادي بيت فرحان",en:"Happy Home Club"}];
+const P_DEFAULT=[{k:"hekaya",ar:"عيش الحكاية",en:"Live the Story"},{k:"saoun",ar:"الساعون",en:"Al-Saoun"},{k:"kidzo",ar:"كيدزو",en:"Kidzo"},{k:"mothers",ar:"نادي أوانا للأمهات",en:"Awana Mothers Club"},{k:"youth",ar:"نادي الشبيبة",en:"Youth Club"},{k:"cubbies",ar:"كوبيز",en:"Cubbies"},{k:"sparks",ar:"سبارك",en:"Sparks"},{k:"trek",ar:"تريك",en:"Trek"},{k:"journey",ar:"جيرني",en:"Journey"},{k:"happyhome",ar:"نادي بيت فرحان",en:"Happy Home Club"},{k:"flame",ar:"فليم",en:"Flame"},{k:"torch",ar:"تورش",en:"Torch"}];
 const TTYPES=[{k:"leaders",ar:"تدريب قادة النوادي",en:"Club leaders training"},{k:"refresher",ar:"التدريبات التنشيطية",en:"Refresher training"},{k:"volunteers",ar:"تدريب المتطوعين",en:"Volunteer training"},{k:"pastors",ar:"لقاءات خاصة للخدام والقسوس",en:"Meetings for ministers & pastors"},{k:"vision",ar:"لقاء شركة ومشاركة لعرض الرؤية",en:"Fellowship & vision-sharing meeting"}];
 const ttName=k=>{const x=TTYPES.find(z=>z.k===k);return x?(x[S.lang]||x.ar):""};
 const ttPill=k=>k?`<span class="prog" style="background:var(--blue-soft);color:var(--blue)">${esc(ttName(k))}</span>`:"";
-const PCOL=[["var(--blue)","var(--on-blue)"],["var(--red)","var(--on-red)"],["var(--green)","var(--on-green)"],["var(--yellow)","var(--on-yellow)"],["var(--sky)","#06182f"],["#e8590c","#fff"],["#7048e8","#fff"],["#0ca678","#fff"],["#c2255c","#fff"],["#f59f00","#111"],["#868e96","#fff"]];
+const PCOL=[["var(--blue)","var(--on-blue)"],["var(--red)","var(--on-red)"],["var(--green)","var(--on-green)"],["var(--yellow)","var(--on-yellow)"],["var(--sky)","#06182f"],["#e8590c","#fff"],["#7048e8","#fff"],["#0ca678","#fff"],["#c2255c","#fff"],["#f59f00","#111"],["#d9480f","#fff"],["#1971c2","#fff"],["#868e96","#fff"]];
 const ME_COUNTRIES_OLD=["مصر","السودان","جنوب السودان","ليبيا","الأردن","لبنان","سوريا","العراق","فلسطين","السعودية","الإمارات","الكويت","قطر","البحرين","عُمان","اليمن","تونس","الجزائر","المغرب","موريتانيا"];
 const COLS=["countries","churches","clubs","visits","team","stories","reports","plans","goals","trainings","resources","competitions","meetings","prayers"];
 
@@ -1368,7 +1441,24 @@ const cname=c=>c?(S.lang==="en"?(c.nameEn||(typeof translit==="function"?transli
 /* ---------- chrome ---------- */
 const TABS0=[["overview","tOverview","var(--sky)"],["countries","tCountries","var(--red)"],["visits","tVisits","var(--green)"],["training","tTrain","var(--green)"],["meetings","tMeet","var(--blue)"],["competitions","tComp","var(--red)"],["prayers","tPray","var(--sky)"],["stories","tStories","var(--yellow)"],["team","tTeam","var(--sky)"],["reports","tReports","var(--sky)"]];
 const TABFILL={overview:["#ffffff","var(--brand-deep)"],countries:["var(--red)","#fff"],visits:["var(--green)","#fff"],stories:["var(--yellow)","#231900"],team:["#ffffff","var(--brand-deep)"],training:["var(--green)","#fff"],competitions:["var(--red)","#fff"],meetings:["var(--blue)","#fff"],prayers:["var(--sky)","#fff"],reports:["#ffffff","var(--brand-deep)"],roles:["#ffffff","var(--brand-deep)"],finance:["var(--yellow)","#231900"],users:["var(--red)","#fff"]};
+// مجموعات التابات (v84): كل مجموعة بتظهر تاب واحد فوق، وجواها تابات فرعية
+const TGRP={act:{k:["meetings","competitions"],l:"tgAct",c:"var(--blue)",f:["var(--blue)","#fff"]},faith:{k:["prayers","stories"],l:"tgFaith",c:"var(--yellow)",f:["var(--yellow)","#231900"]},admin:{k:["team","roles","finance","users"],l:"tgAdmin",c:"var(--sky)",f:["#ffffff","var(--brand-deep)"]}};
+const grpOf=k=>Object.keys(TGRP).find(g=>TGRP[g].k.includes(k));
+const grpAvail=g=>{const av=TABS().map(x=>x[0]);return TGRP[g].k.filter(k=>av.includes(k))};
+function topTabs(){const out=[],seen=new Set();TABS().forEach(x=>{const g=grpOf(x[0]);if(g&&grpAvail(g).length>1){if(!seen.has(g)){seen.add(g);out.push(["g:"+g,TGRP[g].l,TGRP[g].c])}}else out.push(x)});return out}
+const tabOn=k=>k.startsWith("g:")?TGRP[k.slice(2)].k.includes(S.tab):S.tab===k;
+const tabFill=k=>k.startsWith("g:")?TGRP[k.slice(2)].f:(TABFILL[k]||["#ffffff","var(--brand-deep)"]);
+function goTab(k){if(k.startsWith("g:")){const g=k.slice(2),av=grpAvail(g);const last=(S.tgLast||{})[g];k=av.includes(last)?last:av[0]}S.tab=k;ls.set("aw_tab",S.tab);render();window.scrollTo(0,0)}
+function subTabs(){const g=grpOf(S.tab);if(!g)return "";const av=grpAvail(g);if(av.length<2)return "";S.tgLast=S.tgLast||{};S.tgLast[g]=S.tab;const L={};TABS().forEach(x=>L[x[0]]=x);
+  return `<div class="subtabs" role="tablist">${av.map(k=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab===k}"><i style="background:${L[k][2]}"></i>${esc(t(L[k][1]))}</button>`).join("")}</div>`}
 const TABS=()=>TABS0.concat(canFinRead()?[["finance","tFinance","var(--yellow)"]]:[]).concat(isAdmin()||regionBoss()?[["roles","tRoles","var(--sky)"]]:[]).concat(isAdmin()?[["users","tUsers","var(--red)"]]:[]);
+const BNAV=["overview","countries","visits","training","reports"];
+const BICO={overview:"🏠",countries:"🌍",visits:"🤝",training:"🎓",reports:"📊"};
+function renderBnav(pend){const b=$("bnav");if(!b)return;b.hidden=$("appHeader").hidden;const L={};TABS().forEach(x=>L[x[0]]=x);const inMore=!BNAV.includes(S.tab);
+  b.innerHTML=BNAV.filter(k=>L[k]).map(k=>`<button type="button" data-tab="${k}" aria-selected="${S.tab===k}"><span class="bi">${BICO[k]}</span><span>${esc(t(k==="overview"?"home":L[k][1]))}</span></button>`).join("")+`<button type="button" data-act="openMore" aria-selected="${inMore}"><span class="bi">☰${pend?`<em class="num">${nf(pend)}</em>`:""}</span><span>${esc(t("more"))}</span></button>`}
+function openMore(){const L=TABS().filter(x=>!BNAV.includes(x[0]));const sh=$("moreSheet");
+  sh.innerHTML=`<div class="msBack" data-act="closeMore"></div><div class="msBox"><div class="msHead"><b>${esc(t("more"))}</b><button type="button" class="ibtn" data-act="closeMore" aria-label="close">✕</button></div><div class="msGrid">${L.map(([k,l,c])=>`<button type="button" data-tab="${k}" class="${S.tab===k?"on":""}"><i style="background:${c}"></i>${esc(t(l))}</button>`).join("")}</div></div>`;sh.hidden=false}
+function closeMore(){const sh=$("moreSheet");if(sh)sh.hidden=true}
 function applyChrome(){
   const r=document.documentElement;r.lang=S.lang;r.dir=S.lang==="ar"?"rtl":"ltr";
   if(S.theme)r.setAttribute("data-theme",S.theme);else r.removeAttribute("data-theme");
@@ -1379,14 +1469,16 @@ function applyChrome(){
   L($("btnLang"),"",S.lang==="ar"?"English":"عربي",S.lang==="ar"?"EN":"ع");
   L($("btnTheme"),dark?I.sun:I.moon,t("theme"));$("btnTheme").querySelector(".lbl").remove();$("btnTheme").style.width="36px";$("btnTheme").style.padding="0";
   L($("btnSearch"),I.search,t("gsBtn"));
-  {const eff=effLayout();L($("btnLayout"),I.devices,eff==="mobile"?t("lyMobile"):t("lyDesktop"));$("btnLayout").title=t("lySwitch")+" ("+(eff==="mobile"?t("lyDesktop"):t("lyMobile"))+")";$("btnLayout").setAttribute("aria-label",t("lySwitch"))}L($("btnExport"),I.dl,t("export"));L($("btnInstall"),I.phone,t("install"));
+  {const eff=effLayout();L($("btnLayout"),I.devices,eff==="mobile"?t("lyMobile"):t("lyDesktop"));$("btnLayout").title=t("lySwitch")+" ("+(eff==="mobile"?t("lyDesktop"):t("lyMobile"))+")";$("btnLayout").setAttribute("aria-label",t("lySwitch"))}L($("btnExport"),I.dl,t("export"));$("btnMore").innerHTML=`<span style="font-size:1.1rem;line-height:1">☰</span><span class="lbl">${esc(t("menu"))}</span>`;$("btnMore").title=t("menu");$("btnMore").setAttribute("aria-label",t("menu"));L($("btnInstall"),I.phone,t("install"));
   {const al=alertItems(),n=al.filter(x=>x.isNew).length;$("btnBell").innerHTML=I.bell+(n?`<span class="dot num">${n>9?"9+":nf(n)}</span>`:"");$("btnBell").setAttribute("aria-label",t("alerts"));$("btnBell").style.width="36px";$("btnBell").style.padding="0";try{if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
   L($("btnView"),S.viewMode?I.pen:I.eye,S.viewMode?t("edit"):t("view"));
   $("btnView").classList.toggle("on",S.viewMode);$("btnView").hidden=role()==="viewer";
   $("btnInstall").hidden=isStandalone();
   const me=$("btnMe");const ph=S.me&&S.me.photo;me.innerHTML=ph?`<img src="${esc(ph)}" alt="" referrerpolicy="no-referrer">`:esc(initial(S.me&&S.me.name||"?"));me.setAttribute("aria-label",t("account"));
   const pend=S.users.filter(u=>u.role==="pending").length;
-  $("tabs").innerHTML=TABS().map(([k,l,c])=>`<button class="tab" role="tab" aria-selected="${S.tab===k}" data-tab="${k}" style="--tabc:${TABFILL[k][0]};--tabi:${TABFILL[k][1]}"><i style="background:${c}"></i>${esc(t(l))}${k==="users"&&pend?`<span class="cnt num">${nf(pend)}</span>`:""}</button>`).join("");
+  $("tabs").innerHTML=topTabs().map(([k,l,c])=>`<button class="tab" role="tab" aria-selected="${tabOn(k)}" data-tab="${k}" style="--tabc:${tabFill(k)[0]};--tabi:${tabFill(k)[1]}"><i style="background:${c}"></i>${esc(t(l))}${(k==="users"||k==="g:admin")&&pend?`<span class="cnt num">${nf(pend)}</span>`:""}</button>`).join("");
+  renderBnav(pend);
+  {const on=document.querySelector("#tabs .tab[aria-selected=true]");if(on&&$("tabs").scrollWidth>$("tabs").clientWidth)try{on.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
 }
 
 /* ---------- render ---------- */
@@ -1408,6 +1500,7 @@ function render(){
   else if(role()==="manager")h+=`<div class="viewbar">${I.eye} ${esc(t("mgrNote"))}</div>`;
   else if(scoped())h+=`<div class="viewbar">${I.pen} ${esc(t("scopeBar"))} <b>${esc(myScopes().map(scopeTxt).join("، "))}</b> — ${esc(t("scopeBar2"))}</div>`;
   else if(role()==="leader"&&S.me.countryId)h+=`<div class="viewbar">${I.pen} ${esc(t("leaderNote"))} <b>${esc(cname(S.countries.find(c=>c.id===S.me.countryId)))}</b></div>`;
+  h+=subTabs();
   h+=({overview:vOverview,countries:vCountries,visits:vVisits,stories:vStories,team:vTeam,users:vUsers,training:vTraining,competitions:vComps,meetings:vMeets,prayers:vPrays,reports:vReports,roles:vRoles,finance:vFinance}[S.tab]||vOverview)(d);
   m.innerHTML=h;m.dataset.view=S.tab;if(S.tab==="users")restoreDrafts();m.querySelectorAll(".panel").forEach((p,i)=>{if(!p.closest(".sheet"))p.dataset.c=String(i%4)});hydrateImgs();
 }
@@ -1428,6 +1521,7 @@ function vOverview(d){
   let h=`<section class="hero"><div class="txt"><div class="eyebrow">${esc(t("title"))}</div><p>«${t("verse")}»</p><cite><span class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></span>${esc(t("verseRef"))}</cite></div><div class="splash" aria-hidden="true"><img src="awana-splash.png" alt=""></div></section>`;
   if(S.countries.length)h+=`<section class="flagwall" aria-label="${esc(t("countries"))}">${S.countries.map((c,i)=>{const x=countryStats(c.id,D());return `<button data-act="openCountry" data-id="${c.id}" style="--cc:${["var(--blue)","var(--red)","var(--green)","var(--yellow)"][i%4]}">${c.flag?flagOf(c):`<span class="badge c${i%4}" style="width:100%;aspect-ratio:3/2;height:auto;border-radius:10px;font-size:2rem">${esc(initial(c.name))}</span>`}<b>${esc(cname(c))}</b><small class="num">${nf(x.active)} ${esc(t("clubsN"))} · ${nf(x.kids)} ${esc(t("kidsN"))}</small></button>`}).join("")}</section>`;
   h+=tiles(s,true);
+  if(S.countries.length)h+=dashStrip(d);
   if(!S.countries.length)return h+emptyBox(t("noCountries"),t("noCountriesHint"),`<div class="chips" style="justify-content:center">${seedBtn()}${addBtn("addCountry","addCountry")}</div>`);
   const pr=programs().map(p=>{const cl=S.clubs.filter(c=>c.program===p.k&&active(c)&&d.CH[c.churchId]);return {p,clubs:cl.length,kids:cl.reduce((a,c)=>a+(+c.kids||0),0)}}).filter(x=>x.clubs||P_DEFAULT.some(q=>q.k===x.p.k));
   const mx=Math.max(1,...pr.map(x=>x.kids));
@@ -1576,6 +1670,16 @@ function alertsSheet(){
     if(g.tab)S.tab=g.tab;if(g.country){S.tab="countries";S.countryId=g.country;if(g.q)S.qtr=g.q}render();window.scrollTo(0,0);if(g.story)openStory(g.story)});
   render();
 }
+// شريط «النهارده» في الصفحة الرئيسية: أرقام الشهر + اللي محتاج متابعة، وكل واحد بيودّي لصفحته
+function dashStrip(d){const td=today(),m0=td.slice(0,8)+"01";const inM=x=>(x.date||"")>=m0&&(x.date||"")<=td;
+  const vm=S.visits.filter(inM).length,tm=S.trainings.filter(inM).length,mm=S.meetings.filter(inM).length;
+  const nc=S.churches.filter(c=>isNewAt(c,td)).length;const now=Date.now();
+  const act=S.clubs.filter(c=>active(c)&&d.CH[c.churchId]);
+  const due=act.filter(c=>{const l=(d.vByClub[c.id]||[])[0];return !l||(now-new Date(l.date+"T12:00:00").getTime())/864e5>90}).length;
+  const notTr=act.filter(c=>!lastTraining(c.id)).length;const paused=S.clubs.filter(c=>!active(c)&&d.CH[c.churchId]).length;
+  const it=(n,l,tab,cls)=>`<button type="button" class="dsi ${cls||""}" data-tab="${tab}"><b class="num">${nf(n)}</b><span>${esc(t(l))}</span></button>`;
+  return `<section class="dash"><div class="dashH">📅 ${esc(t("dashMonth"))}</div><div class="dsrow">${it(vm,"dsVisits","visits")}${it(tm,"dsTrain","training")}${it(mm,"dsMeet","meetings")}${it(nc,"dsNew","countries")}</div>
+   <div class="dashH">📋 ${esc(t("dashFollow"))}</div><div class="dsrow">${it(due,"dsDue","visits",due?"warn":"ok")}${it(notTr,"dsNotTr","training",notTr?"warn":"ok")}${it(paused,"dsPaused","countries",paused?"warn":"ok")}</div></section>`}
 function needVisitPanel(d){
   const now=Date.now();
   const due=S.clubs.filter(active).map(c=>{const ch=d.CH[c.churchId];if(!ch)return null;const last=(d.vByClub[c.id]||[])[0];const days=last?Math.floor((now-new Date(last.date+"T12:00:00").getTime())/864e5):null;return {c,ch,last,days}})
@@ -2342,7 +2446,7 @@ Object.assign(T.ar,{tReports:"التقارير",rpSub:"اختار الفترة �
  rpNoVisit:"ما اتزارش خالص",rpDays:"يوم",rpLastV:"آخر زيارة",rpMissing:"الناقص",gPhone:"تليفون",gKids:"عدد الأطفال",gTime:"ميعاد النادي",gServ:"عدد الخدام",gLeader:"اسم المسؤول",gPlace:"المنطقة/المدينة",
  rpTeam:"نشاط الفريق في الفترة",rpTotal:"الإجمالي",rpPlans:"زيارات مخططة (الـ ٣٠ يوم الجايين)",rpNone:"مفيش",rpAllGood:"كله تمام 👌",rpMore:"وكمان",
  rpSummary:"الملخص",rpMetric:"البند",rpCur:"الفترة دي",rpPrev:"الفترة اللي قبلها",rpChange:"التغيير",rpPhotosNote:"صور القصص بتظهر في الـ PDF",rpPeriodL:"الفترة",rpPlaceL:"المكان",rpDaysSince:"أيام من آخر زيارة",
- rpActClubs:"نوادي نشطة",chJoin:"تاريخ انضمام الكنيسة لأوانا",rpNewDef:"إزاي الكنيسة بتتحسب «جديدة»؟",rpNewDefHow:"المسؤول بيكتب «بداية السنة الخدمية» (مثلاً 01/07/2026). أي كنيسة تنضم من 1 يوليو 2026 لحد 30 يونيو 2027 بتتحسب «جديدة» في التطبيق والتقارير طول السنة دي، ومن 1 يوليو 2027 بتتحسب قديمة أوتوماتيك وتبدأ سنة جديدة… وهكذا كل سنة. تاريخ الانضمام بيتاخد من «تاريخ انضمام الكنيسة لأوانا» في بيانات الكنيسة، وأي كنيسة مالهاش تاريخ انضمام بتتحسب قديمة أوتوماتيك.",rpNewSince:"الكنائس اللي اتسجلت في التطبيق قبل التاريخ ده = بيانات قديمة",rpYearStart:"بداية السنة الخدمية",rpMyYear:"السنة الخدمية",rpNoYear:"لسه المسؤول ماكتبش «بداية السنة الخدمية» — مفيش كنائس بتتحسب جديدة.",chNewBadge:"جديدة",rpNewNote:"الكنائس اللي انضمت من بداية السنة الخدمية لحد نهاية فترة التقرير",rpActBk:"شغل كل منطقة في الفترة",rpNoReg:"مكان مش محدد",rpActBkC:"شغل كل دولة في الفترة",rpActBkT:"شغل كل مدينة في الفترة",rpA1:"الزيارات والتدريب",rpA2:"اللقاءات والمسابقات والكنائس الجديدة",rpTrMx:"التدريب حسب البرنامج في كل منطقة",rpTrMxC:"التدريب حسب البرنامج في كل دولة",rpTrMxT:"التدريب حسب البرنامج في كل مدينة",rpMxHint:"في كل خانة: عدد التدريبات / عدد المتدربين",rpMtA:"حضور اللقاءات",rpPrN:"طلبات صلاة",rpNcKids:"أطفالها",rpTrSec:"التدريب",rpTrainees:"عدد المتدربين",rpTrCh:"كنائس اتدربت",rpTrN:"عدد التدريبات",rpTrByProg:"التدريب حسب البرنامج",rpProg:"البرنامج",rpNewSec:"الكنائس الجديدة",rpTrCl:"نوادي اتدربت",rpNcCl:"نوادي الكنائس الجديدة",smTitle:"اختصارات الأرقام للشرق الأوسط",smAllTime:"كل المدة — من أول تسجيل لحد",smPng:"صورة",smOk:"اتراجع: مجموع إجماليات الدول = الإجمالي الكلي",smBad:"فيه فرق بين مجموع الدول والإجمالي — بلّغ عنه",smMultiNote:"التدريب اللي اتعمل في أكتر من مكان بيظهر في كل صف، بس بيتحسب مرة واحدة في الإجماليات",smSet:"إعدادات الجدول (للأدمن)",smSetHow:"لكل صف في الدول (غير مصر): تقدر تخلّي أرقامه تتحسب مع دولة تانية ، أو تخفي الاسم ويظهر اسم الدولة بس.",smMoveTo:"أرقامه تتحسب في:",smSame:"زي ما هي",smHide:"من غير اسم",smLeader:"اسم المسؤول",smVision:"المشاركين في عرض الرؤية",smVisits:"زيارات متابعة للنوادي القديمة",smNewTr:"تدريبات الكنائس الجديدة",smNewTrA:"عدد المتدربين الجدد",smRefTr:"التدريبات التنشيطية",smRefTrA:"المتدربين في التنشيطي",smMeet:"لقاءات جماعية مع القادة",smMeetA:"الحضور في اللقاءات",smNewCh:"كنائس جديدة بدأت (السنة الخدمية الحالية)",smNewCl:"نوادي الكنائس الجديدة",smAllCh:"إجمالي الكنائس الحالي",smAllCl:"إجمالي النوادي الحالي (النشطة)",smNewKids:"أطفال الكنائس الجديدة",smTotal:"إجمالي",smGrand:"الإجمالي",smNoLead:"من غير مسؤول",grLbl:"التصنيف",grAll:"كل التصنيفات",grA:"A — كنيسة قوية وفعالة",grB:"B — كنيسة نامية",grC:"C — كنيسة تحتاج إلى تنشيط",grN:"لم يتم التصنيف بعد",grSaved:"{n}: {g}",grErr:"ماتحفظش — اتأكد من النت والصلاحية",trLeadF:"مسؤول المنطقة",trLeadAll:"كل مسؤولي المناطق",trChurches:"الكنائس اللي اتدربت",trLeadersN:"عدد القادة اللي حضروا",trServants:"الخدام اللي اتدربوا",trServantsF:"الخدام اللي اتدربوا / حضور آخرين (اسم في كل سطر)",trChPick:"الكنائس اللي حضرت التدريب",tchSearch:"🔍 دوّر باسم الكنيسة أو المنطقة أو البلد أو القسيس…",trainers:"المدرّبين (اختار واحد أو أكتر)",trExtra:"مدرّب تاني مش في اللستة (اختياري)",trUser:"مستخدم",tcSearch:"🔍 دوّر باسم المسؤول أو الكنيسة أو المنطقة أو البلد…",tcNoLeader:"(من غير اسم مسؤول)",tcChosen:"اخترت {n}",rpTrMulti:"{n} تدريب اتعمل في أكتر من مكان، فبيظهر في كل مكان منهم — الإجمالي بيعدّه مرة واحدة.",rpNewCl:"نوادي في الكنائس الجديدة",rpNewKids:"أطفال في الكنائس الجديدة",rpNewLead:"قادة في الكنائس الجديدة",rpNewServ:"خدام في الكنائس الجديدة",rpAddedOn:"اتضافت",rpLeadersN:"القادة",rpTrHint:"المتدربين = عدد الحضور المكتوب في التدريب، ولو مش مكتوب = عدد النوادي والأسماء اللي حضرت",rpPastor:"القسيس",rpPausedS:"متوقفة",rpNoClub:"كنائس من غير نادي نشط",rpNoClubS:"من غير نادي نشط",rpReason:"السبب",rsNone:"مفيش نادي متسجل",rsPaused:"كل نواديها متوقفة",rpPausedSh:"نوادي متوقفة",rpFollowB:"للمتابعة",rpStaleSh:"محتاج زيارة",rpUntrSh:"محتاج تدريب",rpGapsSh:"بيانات ناقصة",rpTeamSh:"نشاط الفريق",rpCity:"المدينة"});
+ rpActClubs:"نوادي نشطة",chJoin:"تاريخ انضمام الكنيسة لأوانا",rpNewDef:"إزاي الكنيسة بتتحسب «جديدة»؟",rpNewDefHow:"المسؤول بيكتب «بداية السنة الخدمية» (مثلاً 01/07/2026). أي كنيسة تنضم من 1 يوليو 2026 لحد 30 يونيو 2027 بتتحسب «جديدة» في التطبيق والتقارير طول السنة دي، ومن 1 يوليو 2027 بتتحسب قديمة أوتوماتيك وتبدأ سنة جديدة… وهكذا كل سنة. تاريخ الانضمام بيتاخد من «تاريخ انضمام الكنيسة لأوانا» في بيانات الكنيسة، وأي كنيسة مالهاش تاريخ انضمام بتتحسب قديمة أوتوماتيك.",rpNewSince:"الكنائس اللي اتسجلت في التطبيق قبل التاريخ ده = بيانات قديمة",rpYearStart:"بداية السنة الخدمية",rpMyYear:"السنة الخدمية",rpNoYear:"لسه المسؤول ماكتبش «بداية السنة الخدمية» — مفيش كنائس بتتحسب جديدة.",chNewBadge:"جديدة",rpNewNote:"الكنائس اللي انضمت من بداية السنة الخدمية لحد نهاية فترة التقرير",rpActBk:"شغل كل منطقة في الفترة",rpNoReg:"مكان مش محدد",rpActBkC:"شغل كل دولة في الفترة",rpActBkT:"شغل كل مدينة في الفترة",rpA1:"الزيارات والتدريب",rpA2:"اللقاءات والمسابقات والكنائس الجديدة",rpTrMx:"التدريب حسب البرنامج في كل منطقة",rpTrMxC:"التدريب حسب البرنامج في كل دولة",rpTrMxT:"التدريب حسب البرنامج في كل مدينة",rpMxHint:"في كل خانة: عدد التدريبات / عدد المتدربين",rpMtA:"حضور اللقاءات",rpPrN:"طلبات صلاة",rpNcKids:"أطفالها",rpTrSec:"التدريب",rpTrainees:"عدد المتدربين",rpTrCh:"كنائس اتدربت",rpTrN:"عدد التدريبات",rpTrByProg:"التدريب حسب البرنامج",rpProg:"البرنامج",rpNewSec:"الكنائس الجديدة",tgAct:"اللقاءات والمسابقات",tgFaith:"الصلاة والقصص",tgAdmin:"الفريق والإدارة",more:"المزيد",menu:"القائمة",home:"الرئيسية",dashMonth:"الشهر ده",dashFollow:"محتاج متابعة",dsVisits:"زيارات",dsTrain:"تدريبات",dsMeet:"لقاءات",dsNew:"كنائس جديدة (السنة الخدمية)",dsDue:"نوادي محتاجة زيارة (+3 شهور)",dsNotTr:"نوادي ماتدربتش",dsPaused:"نوادي متوقفة",rpTrCl:"نوادي اتدربت",rpNcCl:"نوادي الكنائس الجديدة",smTitle:"اختصارات الأرقام للشرق الأوسط",smAllTime:"كل المدة — من أول تسجيل لحد",smPng:"صورة",smOk:"اتراجع: مجموع إجماليات الدول = الإجمالي الكلي",smBad:"فيه فرق بين مجموع الدول والإجمالي — بلّغ عنه",smMultiNote:"التدريب اللي اتعمل في أكتر من مكان بيظهر في كل صف، بس بيتحسب مرة واحدة في الإجماليات",smSet:"إعدادات الجدول (للأدمن)",smSetHow:"لكل صف في الدول (غير مصر): تقدر تخلّي أرقامه تتحسب مع دولة تانية ، أو تخفي الاسم ويظهر اسم الدولة بس.",smMoveTo:"أرقامه تتحسب في:",smSame:"زي ما هي",smHide:"من غير اسم",smLeader:"اسم المسؤول",smVision:"المشاركين في عرض الرؤية",smVisits:"زيارات متابعة للنوادي القديمة",smNewTr:"تدريبات الكنائس الجديدة",smNewTrA:"عدد المتدربين الجدد",smRefTr:"التدريبات التنشيطية",smRefTrA:"المتدربين في التنشيطي",smMeet:"لقاءات جماعية مع القادة",smMeetA:"الحضور في اللقاءات",smNewCh:"كنائس جديدة بدأت (السنة الخدمية الحالية)",smNewCl:"نوادي الكنائس الجديدة",smAllCh:"إجمالي الكنائس الحالي",smAllCl:"إجمالي النوادي الحالي (النشطة)",smNewKids:"أطفال الكنائس الجديدة",smTotal:"إجمالي",smGrand:"الإجمالي",smNoLead:"من غير مسؤول",grLbl:"التصنيف",grAll:"كل التصنيفات",grA:"A — كنيسة قوية وفعالة",grB:"B — كنيسة نامية",grC:"C — كنيسة تحتاج إلى تنشيط",grN:"لم يتم التصنيف بعد",grSaved:"{n}: {g}",grErr:"ماتحفظش — اتأكد من النت والصلاحية",trLeadF:"مسؤول المنطقة",trLeadAll:"كل مسؤولي المناطق",trChurches:"الكنائس اللي اتدربت",trLeadersN:"عدد القادة اللي حضروا",trServants:"الخدام اللي اتدربوا",trServantsF:"الخدام اللي اتدربوا / حضور آخرين (اسم في كل سطر)",trChPick:"الكنائس اللي حضرت التدريب",tchSearch:"🔍 دوّر باسم الكنيسة أو المنطقة أو البلد أو القسيس…",trainers:"المدرّبين (اختار واحد أو أكتر)",trExtra:"مدرّب تاني مش في اللستة (اختياري)",trUser:"مستخدم",tcSearch:"🔍 دوّر باسم المسؤول أو الكنيسة أو المنطقة أو البلد…",tcNoLeader:"(من غير اسم مسؤول)",tcChosen:"اخترت {n}",rpTrMulti:"{n} تدريب اتعمل في أكتر من مكان، فبيظهر في كل مكان منهم — الإجمالي بيعدّه مرة واحدة.",rpNewCl:"نوادي في الكنائس الجديدة",rpNewKids:"أطفال في الكنائس الجديدة",rpNewLead:"قادة في الكنائس الجديدة",rpNewServ:"خدام في الكنائس الجديدة",rpAddedOn:"اتضافت",rpLeadersN:"القادة",rpTrHint:"المتدربين = عدد الحضور المكتوب في التدريب، ولو مش مكتوب = عدد النوادي والأسماء اللي حضرت",rpPastor:"القسيس",rpPausedS:"متوقفة",rpNoClub:"كنائس من غير نادي نشط",rpNoClubS:"من غير نادي نشط",rpReason:"السبب",rsNone:"مفيش نادي متسجل",rsPaused:"كل نواديها متوقفة",rpPausedSh:"نوادي متوقفة",rpFollowB:"للمتابعة",rpStaleSh:"محتاج زيارة",rpUntrSh:"محتاج تدريب",rpGapsSh:"بيانات ناقصة",rpTeamSh:"نشاط الفريق",rpCity:"المدينة"});
 Object.assign(T.en,{tReports:"Reports",rpSub:"Pick the period, place and report type, preview it here, then download PDF or Excel",
  rpPeriod:"Period",rpPlace:"Place",rpAud:"Report type",rpFrom:"From",rpTo:"To",rpAllME:"Whole Middle East",rpAllReg:"All regions",
  rp_m:"This month",rp_pm:"Last month",rp_q:"This quarter",rp_pq:"Last quarter",rp_y:"This year",rp_py:"Last year",rp_c:"Custom dates",
@@ -2355,7 +2459,7 @@ Object.assign(T.en,{tReports:"Reports",rpSub:"Pick the period, place and report 
  rpNoVisit:"never visited",rpDays:"days",rpLastV:"Last visit",rpMissing:"Missing",gPhone:"phone",gKids:"children count",gTime:"club time",gServ:"servants",gLeader:"leader name",gPlace:"region/city",
  rpTeam:"Team activity in the period",rpTotal:"Total",rpPlans:"Planned visits (next 30 days)",rpNone:"None",rpAllGood:"All good 👌",rpMore:"and",
  rpSummary:"Summary",rpMetric:"Item",rpCur:"This period",rpPrev:"Previous period",rpChange:"Change",rpPhotosNote:"Story photos appear in the PDF",rpPeriodL:"Period",rpPlaceL:"Place",rpDaysSince:"Days since last visit",
- rpActClubs:"Active clubs",chJoin:"Date the church joined Awana",rpNewDef:"How is a church counted as “new”?",rpNewDefHow:"The admin sets the “ministry year start” (e.g. 01/07/2026). Any church joining from 1 July 2026 to 30 June 2027 counts as “new” in the app and reports for that whole year; from 1 July 2027 it becomes old automatically and a new year starts… and so on. The join date comes from “Date the church joined Awana” in the church details; any church without a join date is automatically old.",rpNewSince:"Churches registered in the app before this date = old data",rpYearStart:"Ministry year start",rpMyYear:"Ministry year",rpNoYear:"The admin hasn’t set the “ministry year start” yet — no churches are counted as new.",chNewBadge:"New",rpNewNote:"Churches that joined from the start of the ministry year to the end of the report period",rpActBk:"Work of each region in the period",rpNoReg:"Place not set",rpActBkC:"Work of each country in the period",rpActBkT:"Work of each city in the period",rpA1:"Visits & training",rpA2:"Meetings, competitions & new churches",rpTrMx:"Training by program in each region",rpTrMxC:"Training by program in each country",rpTrMxT:"Training by program in each city",rpMxHint:"Each cell: trainings / trainees",rpMtA:"Meeting attendance",rpPrN:"Prayer requests",rpNcKids:"their children",rpTrSec:"Training",rpTrainees:"Trainees",rpTrCh:"Churches trained",rpTrN:"Trainings",rpTrByProg:"Training by program",rpProg:"Program",rpNewSec:"New churches",rpTrCl:"Clubs trained",rpNcCl:"Clubs in new churches",smTitle:"Middle East numbers summary",smAllTime:"All time — from the first record up to",smPng:"Image",smOk:"Checked: sum of country totals = grand total",smBad:"Country totals do not add up to the grand total — please report",smMultiNote:"A training held in more than one place appears in each row but is counted once in totals",smSet:"Table settings (admin)",smSetHow:"For each row outside Egypt you can count its numbers under another country, or hide the name and show the country only.",smMoveTo:"Count under:",smSame:"as is",smHide:"No name",smLeader:"Leader name",smVision:"Vision Participation Numbers",smVisits:"Follow-up visits to old clubs",smNewTr:"Number of new church trainings",smNewTrA:"Number of new trainees",smRefTr:"Number of refresher training sessions",smRefTrA:"Number of trainees in refresher training",smMeet:"Number of group meetings with leaders",smMeetA:"Number of attendees at group meetings",smNewCh:"New churches have begun (current ministry year)",smNewCl:"Clubs in new churches",smAllCh:"Current total churches",smAllCl:"Current total clubs (active)",smNewKids:"Children in new churches",smTotal:"Total",smGrand:"Grand total",smNoLead:"No leader",grLbl:"Rating",grAll:"All ratings",grA:"A — Strong & active church",grB:"B — Growing church",grC:"C — Church needs revival",grN:"Not rated yet",grSaved:"{n}: {g}",grErr:"Not saved — check connection and access",trLeadF:"Region leader",trLeadAll:"All region leaders",trChurches:"Churches trained",trLeadersN:"Club leaders attended",trServants:"Servants trained",trServantsF:"Servants trained / other attendees (one name per line)",trChPick:"Churches that attended",tchSearch:"🔍 Search by church, region, town or pastor…",trainers:"Trainers (choose one or more)",trExtra:"Other trainer not in the list (optional)",trUser:"User",tcSearch:"🔍 Search by leader, church, region or town…",tcNoLeader:"(no leader name)",tcChosen:"{n} selected",rpTrMulti:"{n} training(s) took place in more than one place, so each appears under every place — the total counts it once.",rpNewCl:"Clubs in new churches",rpNewKids:"Children in new churches",rpNewLead:"Leaders in new churches",rpNewServ:"Servants in new churches",rpAddedOn:"Added",rpLeadersN:"Leaders",rpTrHint:"Trainees = attendance entered on the training; if empty, the number of clubs and names that attended",rpPastor:"Pastor",rpPausedS:"paused",rpNoClub:"Churches with no active club",rpNoClubS:"with no active club",rpReason:"Reason",rsNone:"no club registered",rsPaused:"all clubs paused",rpPausedSh:"Paused clubs",rpFollowB:"For follow-up",rpStaleSh:"Needs visit",rpUntrSh:"Needs training",rpGapsSh:"Missing data",rpTeamSh:"Team activity",rpCity:"City"});
+ rpActClubs:"Active clubs",chJoin:"Date the church joined Awana",rpNewDef:"How is a church counted as “new”?",rpNewDefHow:"The admin sets the “ministry year start” (e.g. 01/07/2026). Any church joining from 1 July 2026 to 30 June 2027 counts as “new” in the app and reports for that whole year; from 1 July 2027 it becomes old automatically and a new year starts… and so on. The join date comes from “Date the church joined Awana” in the church details; any church without a join date is automatically old.",rpNewSince:"Churches registered in the app before this date = old data",rpYearStart:"Ministry year start",rpMyYear:"Ministry year",rpNoYear:"The admin hasn’t set the “ministry year start” yet — no churches are counted as new.",chNewBadge:"New",rpNewNote:"Churches that joined from the start of the ministry year to the end of the report period",rpActBk:"Work of each region in the period",rpNoReg:"Place not set",rpActBkC:"Work of each country in the period",rpActBkT:"Work of each city in the period",rpA1:"Visits & training",rpA2:"Meetings, competitions & new churches",rpTrMx:"Training by program in each region",rpTrMxC:"Training by program in each country",rpTrMxT:"Training by program in each city",rpMxHint:"Each cell: trainings / trainees",rpMtA:"Meeting attendance",rpPrN:"Prayer requests",rpNcKids:"their children",rpTrSec:"Training",rpTrainees:"Trainees",rpTrCh:"Churches trained",rpTrN:"Trainings",rpTrByProg:"Training by program",rpProg:"Program",rpNewSec:"New churches",tgAct:"Meetings & Competitions",tgFaith:"Prayer & Stories",tgAdmin:"Team & Admin",more:"More",menu:"Menu",home:"Home",dashMonth:"This month",dashFollow:"Needs follow-up",dsVisits:"Visits",dsTrain:"Trainings",dsMeet:"Meetings",dsNew:"New churches (ministry year)",dsDue:"Clubs needing a visit (3+ months)",dsNotTr:"Clubs not trained",dsPaused:"Paused clubs",rpTrCl:"Clubs trained",rpNcCl:"Clubs in new churches",smTitle:"Middle East numbers summary",smAllTime:"All time — from the first record up to",smPng:"Image",smOk:"Checked: sum of country totals = grand total",smBad:"Country totals do not add up to the grand total — please report",smMultiNote:"A training held in more than one place appears in each row but is counted once in totals",smSet:"Table settings (admin)",smSetHow:"For each row outside Egypt you can count its numbers under another country, or hide the name and show the country only.",smMoveTo:"Count under:",smSame:"as is",smHide:"No name",smLeader:"Leader name",smVision:"Vision Participation Numbers",smVisits:"Follow-up visits to old clubs",smNewTr:"Number of new church trainings",smNewTrA:"Number of new trainees",smRefTr:"Number of refresher training sessions",smRefTrA:"Number of trainees in refresher training",smMeet:"Number of group meetings with leaders",smMeetA:"Number of attendees at group meetings",smNewCh:"New churches have begun (current ministry year)",smNewCl:"Clubs in new churches",smAllCh:"Current total churches",smAllCl:"Current total clubs (active)",smNewKids:"Children in new churches",smTotal:"Total",smGrand:"Grand total",smNoLead:"No leader",grLbl:"Rating",grAll:"All ratings",grA:"A — Strong & active church",grB:"B — Growing church",grC:"C — Church needs revival",grN:"Not rated yet",grSaved:"{n}: {g}",grErr:"Not saved — check connection and access",trLeadF:"Region leader",trLeadAll:"All region leaders",trChurches:"Churches trained",trLeadersN:"Club leaders attended",trServants:"Servants trained",trServantsF:"Servants trained / other attendees (one name per line)",trChPick:"Churches that attended",tchSearch:"🔍 Search by church, region, town or pastor…",trainers:"Trainers (choose one or more)",trExtra:"Other trainer not in the list (optional)",trUser:"User",tcSearch:"🔍 Search by leader, church, region or town…",tcNoLeader:"(no leader name)",tcChosen:"{n} selected",rpTrMulti:"{n} training(s) took place in more than one place, so each appears under every place — the total counts it once.",rpNewCl:"Clubs in new churches",rpNewKids:"Children in new churches",rpNewLead:"Leaders in new churches",rpNewServ:"Servants in new churches",rpAddedOn:"Added",rpLeadersN:"Leaders",rpTrHint:"Trainees = attendance entered on the training; if empty, the number of clubs and names that attended",rpPastor:"Pastor",rpPausedS:"paused",rpNoClub:"Churches with no active club",rpNoClubS:"with no active club",rpReason:"Reason",rsNone:"no club registered",rsPaused:"all clubs paused",rpPausedSh:"Paused clubs",rpFollowB:"For follow-up",rpStaleSh:"Needs visit",rpUntrSh:"Needs training",rpGapsSh:"Missing data",rpTeamSh:"Team activity",rpCity:"City"});
 const EXCELJS_URL="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";
 const RP_PRESETS=["m","pm","q","pq","y","py","c"],RP_AUD=["board","field","country"];
 const dayDiff=(a,b)=>Math.round((Date.parse(b+"T12:00:00Z")-Date.parse(a+"T12:00:00Z"))/864e5);
@@ -2778,7 +2882,7 @@ async function rpXlsx(){toast(t("preparing"));try{await loadScript(EXCELJS_URL)}
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
-  const tab=e.target.closest("[data-tab]");if(tab){S.tab=tab.dataset.tab;ls.set("aw_tab",S.tab);render();window.scrollTo(0,0);return}
+  const tab=e.target.closest("[data-tab]");if(tab){closeMore();goTab(tab.dataset.tab);return}
   const a=e.target.closest("[data-act]");if(!a||a.closest("#modalRoot"))return;const id=a.dataset.id;
   switch(a.dataset.act){
    case"addCountry":countryForm();break;
@@ -2803,6 +2907,8 @@ document.addEventListener("click",e=>{
    case"smOpen":S.rpSum=true;render();setTimeout(()=>{const e=document.querySelector(".smwrap");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},50);break;
    case"smClose":S.rpSum=false;render();break;
    case"smXlsx":smXlsx();break;
+   case"openMore":openMore();break;
+   case"closeMore":closeMore();break;
    case"smPng":smCapture("png");break;
    case"smPdf":smCapture("pdf");break;
    case"smSave":{const o={};document.querySelectorAll(".smsr").forEach(r=>{const to=r.querySelector(".smto").value,hb=r.querySelector(".smhide"),hide=!!(hb&&hb.checked);o[r.dataset.k]={to,hide}});
@@ -2900,8 +3006,10 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 $("btnSearch").onclick=()=>gsOpen();
 $("btnLayout").onclick=()=>{S.layout=effLayout()==="mobile"?"desktop":"mobile";ls.set("aw_layout",S.layout);applyLayout();render();window.scrollTo(0,0);toast(t("lyNow")+" "+(S.layout==="mobile"?t("lyMobile"):t("lyDesktop")))};
 document.addEventListener("keydown",e=>{if(GS||!S.me)return;const tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)))return;if(e.key==="/"||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){if(document.querySelector("#modalRoot .modal"))return;e.preventDefault();gsOpen()}});
+const HMENU=["btnInstall","btnLayout","btnView","btnLang","btnTheme","btnExport"];
+$("btnMore").onclick=()=>{$("exportMenu").innerHTML=HMENU.map(id=>{const b=$(id);if(!b||b.hidden||b.dataset.off==="1")return "";return `<button data-m="${id}" class="hm">${b.innerHTML}${b.innerText.trim()?"":`<span>${esc(b.title||b.getAttribute("aria-label")||"")}</span>`}</button>`}).join("");$("menuHost").hidden=false};
 $("btnExport").onclick=()=>{$("exportMenu").innerHTML=`<button data-x="rep">📊 ${esc(t("tReports"))}<small>${esc(t("rpSub"))}</small></button><button data-x="xlsx">${esc(t("xlsAll"))}<small>${esc(t("xlsSub"))}</small></button><button data-x="pdf">${esc(t("pdfCur"))}<small>${esc(t("pdfSub"))}</small></button>${isAdmin()?`<button data-x="json">${esc(t("backupJson"))}<small>${esc(t("backupJsonSub"))}</small></button>`:""}`;$("menuHost").hidden=false};
-$("menuHost").addEventListener("click",e=>{const b=e.target.closest("[data-x]");$("menuHost").hidden=true;if(b)({rep:()=>{S.tab="reports";render();window.scrollTo(0,0)},xlsx:exportXlsx,pdf:exportPdf,json:backupNow}[b.dataset.x])()});
+$("menuHost").addEventListener("click",e=>{const m=e.target.closest("[data-m]");if(m){$("menuHost").hidden=true;const id=m.dataset.m;setTimeout(()=>{const b=$(id);if(b)b.click()},0);return}const b=e.target.closest("[data-x]");$("menuHost").hidden=true;if(b)({rep:()=>{S.tab="reports";render();window.scrollTo(0,0)},xlsx:exportXlsx,pdf:exportPdf,json:backupNow}[b.dataset.x])()});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(!S.theme)applyChrome()})}catch(e){}
 
 /* ---------- export helpers ---------- */
