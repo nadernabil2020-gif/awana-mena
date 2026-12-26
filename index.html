@@ -401,10 +401,10 @@ tr.click:hover td{background:var(--raise)}
 .grd{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gc);color:#fff;font-weight:800;font-size:.8rem;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
 .grd.big{width:52px;height:52px;font-size:1.45rem;box-shadow:0 0 0 3px rgba(255,255,255,.18),0 2px 8px rgba(0,0,0,.25)}
 .grbtn:not(:disabled):hover .grd.big{transform:scale(1.06)}
-.grmenu{position:absolute;top:58px;inset-inline-start:0;z-index:30;background:var(--card,#fff);border:1px solid var(--line,rgba(0,0,0,.12));border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:250px;white-space:nowrap}
+.grmenu{position:absolute;top:58px;inset-inline-start:0;z-index:30;background:var(--surface);border:1px solid var(--line,rgba(0,0,0,.12));border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px;display:flex;flex-direction:column;gap:2px;min-width:250px;white-space:nowrap}
 .grmenu[hidden]{display:none}.grmenu button{display:flex;align-items:center;gap:10px;border:0;background:none;color:inherit;padding:8px 10px;border-radius:10px;cursor:pointer;font:inherit;text-align:start}
 .grmenu button:hover,.grmenu button.on{background:var(--raise,rgba(0,0,0,.06))}.grmenu button.on span{font-weight:800}
-.grleg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.grleg button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,rgba(0,0,0,.12));background:var(--card,#fff);color:inherit;border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font:inherit;font-size:.85rem}
+.grleg{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.grleg button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,rgba(0,0,0,.12));background:var(--surface);color:inherit;border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font:inherit;font-size:.85rem}
 .grleg button.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}.grleg button b{font-weight:800}.grleg .clr{padding:5px 12px}
 .smscroll{overflow:auto;border-radius:10px}.smt{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.82rem}.smt col.cl{width:22%}
 @media (max-width:700px){.smt{min-width:640px}}
@@ -695,7 +695,7 @@ ar:{title:"أوانا الشرق الأوسط",brandName:"الشرق الأوس�
  addCountry:"إضافة دولة",editCountry:"تعديل الدولة",countryName:"اسم الدولة",managerName:"اسم مسؤول الدولة",
  addChurch:"إضافة كنيسة",editChurch:"تعديل الكنيسة",churchName:"الكنيسة",region:"المنطقة",city:"المدينة",center:"المركز",village:"القرية",pastor:"قسيس الكنيسة (اختياري)",pastorL:"القسيس",pastorPhone:"تليفون القسيس (اختياري)",editClub:"تعديل النادي",editVisit:"تعديل الزيارة",newVisit:"زيارة جديدة",delTitle:"تأكيد الحذف",delWarn:"هيتمسح نهائيًا:",delPassL:"اكتب كلمة سر الحذف",badPass:"كلمة السر غلط",rmClubPass:"شيلت نادي متسجل — اكتب كلمة سر الحذف علشان يتمسح",trPhotos:"صور التدريب (لحد ٣ صور)",archTitle:"أرشيف الصور",archSub:"نزّل الصور في ملف ZIP متقسم ومتسمي، وبعدها امسحها من التطبيق علشان يفضل خفيف.",archAll:"الصور الموجودة في التطبيق دلوقتي",archFrom:"من تاريخ",archTo:"لحد تاريخ",archVisits:"زيارات",archTrain:"تدريبات",archDl:"تنزيل الصور",archDel:"مسح الصور اللي اتنزلت من التطبيق",archSure:"متأكد؟ اتأكد إن ملف ZIP اتحفظ عندك، واضغط تاني",archDone:"الصور اتمسحت من التطبيق",archHint:"الخطوات: ١) نزّل الصور ٢) افتح ملف ZIP واتأكد إنه سليم واحفظه في جوجل درايف ٣) ارجع هنا ودوس «مسح الصور اللي اتنزلت». القصص مش متعلّمة علشان صورها بتطلع في PDF و Word.",archNone:"مفيش صور في الفترة دي.",archZip:"صور أوانا",archMiss:"صور ماتنزلتش:",archIn:"صور في الأرشيف",visitPhotos:"صور الزيارة (لحد ٣ صور)",
  program:"البرنامج",leader:"مسؤول النادي",kidsCount:"عدد الأطفال",servants:"عدد الخدام",servN:"خدام",meetDay:"يوم النادي",meetTime:"الساعة",meetWhen:"ميعاد النادي",days:["الأحد","الاتنين","التلات","الأربع","الخميس","الجمعة","السبت"],amPm:["ص","م"],addClub:"إضافة نادي",clubsOfChurch:"نوادي الكنيسة",
- save:"حفظ",cancel:"إلغاء",close:"إغلاق",del:"حذف",sure:"تأكيد الحذف؟",saved:"تم الحفظ",deleted:"تم الحذف",
+ save:"حفظ",cancel:"إلغاء",close:"إغلاق",del:"حذف",sure:"تأكيد الحذف؟",saved:"تم الحفظ",savedOffline:"اتحفظ على الجهاز ✓ وهيترفع أول ما النت يرجع",chkTooLong:"الملاحظة طويلة (الحد 2000 حرف)",deleted:"تم الحذف",
  allCountries:"كل الدول",noCountries:"لا توجد دول مسجلة بعد",noCountriesHint:"ابدأ بتسجيل أول دولة ومسؤولها، ثم أضف الكنائس والنوادي.",
  noChurches:"لا توجد كنائس في هذه الدولة بعد",noChurchesHint:"أضف كنيسة بموقعها (المنطقة، المدينة، المركز، القرية) ونواديها.",
  noClubs:"لا توجد نوادي مسجلة",lastVisit:"آخر زيارة",notVisited:"لم تتم الزيارة",visitedOn:"تمت الزيارة",
@@ -778,7 +778,7 @@ en:{title:"Awana Middle East",brandName:"Middle East",sub:"Clubs, churches and v
  addCountry:"Add country",editCountry:"Edit country",countryName:"Country name",managerName:"Country leader name",
  addChurch:"Add church",editChurch:"Edit church",churchName:"Church",region:"Region",city:"City",center:"District",village:"Village",pastor:"Church pastor (optional)",pastorL:"Pastor",pastorPhone:"Pastor phone (optional)",editClub:"Edit club",editVisit:"Edit visit",newVisit:"New visit",delTitle:"Confirm delete",delWarn:"This will be permanently deleted:",delPassL:"Enter the delete password",badPass:"Wrong password",rmClubPass:"You removed a saved club — enter the delete password to delete it",trPhotos:"Training photos (up to 3)",archTitle:"Photo archive",archSub:"Download photos as a named, organized ZIP, then remove them from the app to keep it light.",archAll:"Photos currently in the app",archFrom:"From",archTo:"To",archVisits:"Visits",archTrain:"Trainings",archDl:"Download photos",archDel:"Remove downloaded photos from the app",archSure:"Sure? Make sure the ZIP is saved, then tap again",archDone:"Photos removed from the app",archHint:"Steps: 1) download 2) open the ZIP, check it and save it to Google Drive 3) come back and tap Remove. Stories are unchecked because their photos appear in PDF and Word exports.",archNone:"No photos in this period.",archZip:"Awana photos",archMiss:"Photos not downloaded:",archIn:"photos archived",visitPhotos:"Visit photos (up to 3)",
  program:"Program",leader:"Club leader",kidsCount:"Children",servants:"Servants",servN:"servants",meetDay:"Club day",meetTime:"Time",meetWhen:"Club time",days:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],amPm:["AM","PM"],addClub:"Add club",clubsOfChurch:"Church clubs",
- save:"Save",cancel:"Cancel",close:"Close",del:"Delete",sure:"Confirm delete?",saved:"Saved",deleted:"Deleted",
+ save:"Save",cancel:"Cancel",close:"Close",del:"Delete",sure:"Confirm delete?",saved:"Saved",savedOffline:"Saved on this device ✓ — will sync when online",chkTooLong:"Note too long (max 2000 characters)",deleted:"Deleted",
  allCountries:"All countries",noCountries:"No countries yet",noCountriesHint:"Register the first country and its leader, then add churches and clubs.",
  noChurches:"No churches in this country yet",noChurchesHint:"Add a church with its location (region, city, district, village) and its clubs.",
  noClubs:"No clubs registered",lastVisit:"Last visit",notVisited:"Not visited",visitedOn:"Visited",
@@ -997,7 +997,7 @@ function areaPass(o,cid){if(!cid||!S.af||S.af.c!==cid)return true;const f=afOf(c
 function areaBar(cid,cnt){if(!cid)return "";const f=afOf(cid);if(!f.regs.length)return "";let h="";
   const btn=(r,a,label,lead,n,on,col)=>`<button type="button" class="abtn ${on?"on":""}" style="--ac:${col}" data-act="af" data-c="${esc(cid)}" data-r="${esc(r)}" data-a="${esc(a)}"><b>${esc(label)}</b>${lead?`<small>👤 ${esc(lead)}</small>`:""}<span class="num">${nf(n)}</span></button>`;
   const cols=["var(--blue)","var(--red)","var(--green)","var(--yellow)"];
-  if(f.regs.length>1)h+=`<div class="abar">${btn("","",t("allAreas"),"",cnt("",""),!f.r,"var(--ink)")}${f.regs.map((r,i)=>btn(r,"",r,leaderOf(cid,r,""),cnt(r,""),f.r===r&&!f.a,cols[i%4])).join("")}</div>`;
+  if(f.regs.length>1)h+=`<div class="abar">${btn("","",t("allAreas"),"",cnt("",""),!f.r,"var(--blue)")}${f.regs.map((r,i)=>btn(r,"",r,leaderOf(cid,r,""),cnt(r,""),f.r===r&&!f.a,cols[i%4])).join("")}</div>`;
   if(f.r){const ar=areasFor(cid,f.r);if(ar.length>1||(ar.length===1&&f.regs.length===1))h+=`<div class="abar sub">${btn(f.r,"",t("allOf")+" "+f.r,leaderOf(cid,f.r,""),cnt(f.r,""),!f.a,"var(--blue)")}${ar.map((a,i)=>btn(f.r,a,a,leaderOf(cid,f.r,a),cnt(f.r,a),f.a===a,cols[(i+1)%4])).join("")}</div>`}
   return h}
 const cntBy=(items,cid,gr,ga)=>(r,a)=>items.filter(x=>x.countryId===cid&&(!r||(gr(x)||"")===r)&&(!a||(ga(x)||"")===a)).length;
@@ -1118,9 +1118,9 @@ function compForm(x){
     if(!canAll()&&!inScope(data))return merr(t("outScope")+" "+myScopes().map(scopeTxt).join("، "));
     if(!data.countryId)return merr(t("needCountry"));if(!data.date)return merr(t("req"));
     $("msave").textContent=t("saving");
-    const ref=x.id?db.doc("competitions/"+x.id):db.collection("competitions").doc();const ids=[];
-    for(const sl of slots){if(sl.data){const ir=db.collection("storyImages").doc();await ir.set({compId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center||"",data:sl.data});imgCache[ir.id]=sl.data;ids.push(ir.id)}else if(sl.id)ids.push(sl.id)}
-    data.images=ids;await ref.set(data);
+    const ref=x.id?db.doc("competitions/"+x.id):(($("mform")||{}).__r=($("mform")||{}).__r||db.collection("competitions").doc());const ids=[];
+    for(const sl of slots){if(sl.data){const ir=db.collection("storyImages").doc();await wq(ir.set({compId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center||"",data:sl.data}));imgCache[ir.id]=sl.data;ids.push(ir.id)}else if(sl.id)ids.push(sl.id)}
+    data.images=ids;await wq(ref.set(data));
     for(const old of (x.images||[]))if(!ids.includes(old))await db.doc("storyImages/"+old).delete().catch(()=>{});
     logAct(x.id?"edit":"add","comp",(data.title||t("tComp"))+" · "+data.date,data.countryId);
   });
@@ -1194,9 +1194,9 @@ function meetForm(x){
     if(!canAll()&&!inScope(data))return merr(t("outScope")+" "+myScopes().map(scopeTxt).join("، "));
     if(!data.countryId)return merr(t("needCountry"));if(!data.date)return merr(t("req"));
     $("msave").textContent=t("saving");
-    const ref=x.id?db.doc("meetings/"+x.id):db.collection("meetings").doc();const ids=[];
-    for(const sl of slots){if(sl.data){const ir=db.collection("storyImages").doc();await ir.set({meetId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center||"",data:sl.data});imgCache[ir.id]=sl.data;ids.push(ir.id)}else if(sl.id)ids.push(sl.id)}
-    data.images=ids;await ref.set(data);
+    const ref=x.id?db.doc("meetings/"+x.id):(($("mform")||{}).__r=($("mform")||{}).__r||db.collection("meetings").doc());const ids=[];
+    for(const sl of slots){if(sl.data){const ir=db.collection("storyImages").doc();await wq(ir.set({meetId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center||"",data:sl.data}));imgCache[ir.id]=sl.data;ids.push(ir.id)}else if(sl.id)ids.push(sl.id)}
+    data.images=ids;await wq(ref.set(data));
     for(const old of (x.images||[]))if(!ids.includes(old))await db.doc("storyImages/"+old).delete().catch(()=>{});
     logAct(x.id?"edit":"add","meet",(data.title||t("tMeet"))+" · "+data.date,data.countryId);
   });
@@ -1237,12 +1237,12 @@ function trainingForm(tr){
     const data={countryId:f.querySelector("#tCountry").value,date:val(f,"tDate"),places:[...f.querySelectorAll("#tPlaces .prow2")].map(r=>({r:r.querySelector(".pl-r").value.trim(),a:r.querySelector(".pl-a").value.trim()})).filter(p=>p.r||p.a),title:val(f,"tTitle"),trainerIds:[...f.querySelectorAll(".trpick input:checked")].map(i=>i.value),trainerExtra:val(f,"tTrainer"),program:f.querySelector("#tProg").value,type:f.querySelector("#tType").value,clubIds,churchIds,others,teamIds:pickedTeam(f),attendees:(v=>v===""?null:Math.max(0,parseInt(v,10)||0))(toEn(val(f,"tAtt"))),count:clubIds.length+others.length,notes:val(f,"tNotes"),by:S.me.id,updatedAt:Date.now(),createdAt:tr.createdAt||Date.now()};data.trainer=data.trainerIds.map(trainerName).filter(Boolean).concat(data.trainerExtra?[data.trainerExtra]:[]).join("، ");data.region=(data.places[0]||{}).r||"";data.area=(data.places[0]||{}).a||"";Object.assign(data,stampScope(data,data.countryId));
     if(!data.countryId)return merr(t("needCountry"));if(!data.title||!data.date)return merr(t("req"));
     $("msave").textContent=t("saving");
-    const ref=tr.id?db.doc("trainings/"+tr.id):db.collection("trainings").doc();const ids=[];
+    const ref=tr.id?db.doc("trainings/"+tr.id):(($("mform")||{}).__r=($("mform")||{}).__r||db.collection("trainings").doc());const ids=[];
     for(const sl of tslots){
-      if(sl.data){const ir=db.collection("storyImages").doc();await ir.set({trainingId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center||"",data:sl.data});imgCache[ir.id]=sl.data;ids.push(ir.id)}
+      if(sl.data){const ir=db.collection("storyImages").doc();await wq(ir.set({trainingId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center||"",data:sl.data}));imgCache[ir.id]=sl.data;ids.push(ir.id)}
       else if(sl.id)ids.push(sl.id);
     }
-    data.images=ids;await ref.set(data);
+    data.images=ids;await wq(ref.set(data));
     for(const old of (tr.images||[]))if(!ids.includes(old))await db.doc("storyImages/"+old).delete().catch(()=>{});
     logAct(tr.id?"edit":"add","training",data.title+(ids.length?" · 📷"+ids.length:""),data.countryId);
   });
@@ -1467,7 +1467,7 @@ function progName(k){const p=P_DEFAULT.concat(S.extraPrograms||[]).find(p=>p.k==
 function progPill(k){const [bg,fg]=PCOL[progIdx(k)];return `<span class="prog" style="background:${bg};color:${fg}">${esc(progName(k))}</span>`}
 function byId(a){const m={};a.forEach(x=>m[x.id]=x);return m}
 function D(){
-  const C=byId(S.countries),CH=byId(S.churches);
+  const C=byId(S.countries),CH=byId(S.churches.concat((S.arch&&S.arch.churches)||[]));
   const vByClub={};S.visits.forEach(v=>{(vByClub[v.clubId]=vByClub[v.clubId]||[]).push(v)});
   Object.values(vByClub).forEach(a=>a.sort((a,b)=>(b.date||"").localeCompare(a.date||"")));
   const clubsByChurch={};S.clubs.forEach(c=>{(clubsByChurch[c.churchId]=clubsByChurch[c.churchId]||[]).push(c)});
@@ -1760,12 +1760,12 @@ function latePlans(d){return S.plans.filter(p=>p.date<today()&&canE(d.CH[p.churc
 let convBusy=false;
 async function autoConvertPlans(){if(convBusy||S.viewMode||!S.me)return;const d=D();const list=latePlans(d);if(!list.length)return;convBusy=true;
   try{for(const p of list){const ch=d.CH[p.churchId];
-      if(!S.visits.some(v=>v.clubId===p.clubId&&v.date===p.date))await db.collection("visits").doc().set({clubId:p.clubId,churchId:p.churchId,countryId:ch.countryId,region:ch.region||"",area:ch.city||"",center:ch.center||"",date:p.date,visitor:p.visitor||"",notes:p.notes||"",images:[],by:S.me.id,createdAt:Date.now()});
+      if(!S.visits.some(v=>v.clubId===p.clubId&&v.date===p.date))await db.doc("visits/plan_"+p.id).set({clubId:p.clubId,churchId:p.churchId,countryId:ch.countryId,region:ch.region||"",area:ch.city||"",center:ch.center||"",date:p.date,visitor:p.visitor||"",notes:p.notes||"",images:[],by:S.me.id,createdAt:Date.now()});
       await db.doc("plans/"+p.id).delete()}}catch(e){console.error("convert",e)}finally{convBusy=false}}
 async function convertLate(btn){const d=D();const list=latePlans(d);if(!list.length)return;
   if(!btn.dataset.armed){btn.dataset.armed="1";btn.textContent=t("sureConv");return}btn.disabled=true;btn.textContent=t("saving");
   try{for(const p of list){const ch=d.CH[p.churchId];
-      if(!S.visits.some(v=>v.clubId===p.clubId&&v.date===p.date))await db.collection("visits").doc().set({clubId:p.clubId,churchId:p.churchId,countryId:ch.countryId,region:ch.region||"",area:ch.city||"",center:ch.center||"",date:p.date,visitor:p.visitor||"",notes:p.notes||"",images:[],by:S.me.id,createdAt:Date.now()});
+      if(!S.visits.some(v=>v.clubId===p.clubId&&v.date===p.date))await db.doc("visits/plan_"+p.id).set({clubId:p.clubId,churchId:p.churchId,countryId:ch.countryId,region:ch.region||"",area:ch.city||"",center:ch.center||"",date:p.date,visitor:p.visitor||"",notes:p.notes||"",images:[],by:S.me.id,createdAt:Date.now()});
       await db.doc("plans/"+p.id).delete()}
     logAct("add","visit",t("convertLate")+" ("+list.length+")",(myScopes()[0]||{}).c||"");toast(t("saved"))}catch(e){console.error(e);toast(t("failed"))}}
 function visitRows(d){
@@ -1836,14 +1836,14 @@ function storyForm(s,countryId){
     const data={countryId:f.querySelector("#sCountry").value,date:val(f,"sDate")||today(),title:val(f,"sTitle"),author:val(f,"sAuthor"),text:f.querySelector("#sText").value.trim(),titleEn:val(f,"sTitleEn"),textEn:f.querySelector("#sTextEn").value.trim(),updatedAt:Date.now(),createdAt:s.createdAt||Date.now()};Object.assign(data,stampScope(s,data.countryId));
     if(!data.countryId)return merr(t("needCountry"));if(!data.title||!data.text)return merr(t("req"));
     $("msave").textContent=t("saving");
-    const ref=s.id?db.doc("stories/"+s.id):db.collection("stories").doc();
+    const ref=s.id?db.doc("stories/"+s.id):(($("mform")||{}).__r=($("mform")||{}).__r||db.collection("stories").doc());
     const ids=[];
     for(const sl of slots){
-      if(sl.data){const ir=db.collection("storyImages").doc();await ir.set({storyId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center||"",data:sl.data});imgCache[ir.id]=sl.data;ids.push(ir.id)}
+      if(sl.data){const ir=db.collection("storyImages").doc();await wq(ir.set({storyId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center||"",data:sl.data}));imgCache[ir.id]=sl.data;ids.push(ir.id)}
       else if(sl.id)ids.push(sl.id);
     }
     for(const old of (s.images||[]))if(!ids.includes(old))await db.doc("storyImages/"+old).delete();
-    data.images=ids;await ref.set(data);logAct(s.id?"edit":"add","story",data.title,data.countryId);
+    data.images=ids;await wq(ref.set(data));logAct(s.id?"edit":"add","story",data.title,data.countryId);
   });
   const paint=i=>{const el=form.querySelector("#slot"+i),sl=slots[i],rm=el.querySelector(".rm");
     const u=sl.data||(sl.id&&imgCache[sl.id]);
@@ -2071,7 +2071,7 @@ function openModal(title,body,onSave,extra){
   root.querySelector(".ov").addEventListener("click",e=>{if(e.target.dataset.close)closeModal()});
   form.addEventListener("submit",async e=>{e.preventDefault();if(!onSave)return;const b=$("msave");b.disabled=true;
     try{const r=await onSave(form);if(r===false){b.disabled=false;b.textContent=t("save");return}closeModal();toast(t("saved"))}
-    catch(err){console.error(err);merr(err&&err.code==="invalid_argument"?t("noPerm"):err&&err.code==="quota_exceeded"?err.message:t("failed"));b.disabled=false;b.textContent=t("save")}});
+    catch(err){console.error(err);merr(err&&["permission-denied","invalid-argument","invalid_argument"].includes(err.code)?t("noPerm"):err&&err.code==="quota_exceeded"?err.message:t("failed"));b.disabled=false;b.textContent=t("save")}});
   if(onSave)setTimeout(()=>{const f=form.querySelector("input:not([type=file]),select");f&&f.focus()},30);
   return form;
 }
@@ -2123,12 +2123,18 @@ function churchForm(ch,countryId){
     if(myReg()){data.countryId=myScopes()[0].c;data.region=myReg();if(myArea())data.city=myArea();if(myCenter())data.center=myCenter()}data.area=data.city;
     if(!canAll()&&!inScope(data))return merr(t("outScope")+" "+myScopes().map(scopeTxt).join("، "));
     if(!data.countryId)return merr(t("needCountry"));if(!data.name)return merr(t("req"));
-    const ref=ch.id?db.doc("churches/"+ch.id):db.collection("churches").doc();await ref.set(data);
+    const ref=ch.id?db.doc("churches/"+ch.id):(($("mform")||{}).__r=($("mform")||{}).__r||db.collection("churches").doc());await wq(ch.id?ref.set(data,{merge:true}):ref.set(data));
     const keep=new Set();
     for(const r of f.querySelectorAll(".clubrow")){
       const cd={churchId:ref.id,countryId:data.countryId,region:data.region,area:data.area,center:data.center,program:r.querySelector(".k-prog").value,leader:r.querySelector(".k-leader").value.trim(),phone:r.querySelector(".k-phone").value.trim(),kids:Math.max(0,parseInt(r.querySelector(".k-kids").value,10)||0),servants:Math.max(0,parseInt(toEn(r.querySelector(".k-serv").value),10)||0),day:r.querySelector(".k-day").value,time:r.querySelector(".k-time").value,status:r.querySelector(".k-st").value,updatedAt:Date.now()};
       if(!r.dataset.id&&!cd.leader&&!cd.phone&&!cd.kids&&!cd.servants&&cd.day===""&&!cd.time)continue;
-      if(r.dataset.id){keep.add(r.dataset.id);await db.doc("clubs/"+r.dataset.id).set(cd)}else await db.collection("clubs").doc().set(cd);
+      if(r.dataset.id){keep.add(r.dataset.id);const o=cls.find(z=>z.id===r.dataset.id)||{};
+        // نكتب بس الخانات اللي اتغيرت (علشان مانرجّعش عدد أطفال اتحدّث من زيارة بعد ما الفورم اتفتح)
+        const up={churchId:cd.churchId,countryId:cd.countryId,region:cd.region,area:cd.area,center:cd.center};let chg=false;
+        ["program","leader","phone","day","time","status"].forEach(k=>{if(String(cd[k]??"")!==String(o[k]??"")){up[k]=cd[k];chg=true}});
+        ["kids","servants"].forEach(k=>{if((+cd[k]||0)!==(+o[k]||0)){up[k]=cd[k];chg=true}});
+        if(chg||o.countryId!==cd.countryId||(o.region||"")!==cd.region||(o.area||"")!==cd.area||(o.center||"")!==(cd.center||"")){up.updatedAt=Date.now();await wq(db.doc("clubs/"+r.dataset.id).set(up,{merge:true}))}}
+      else await wq(db.collection("clubs").doc().set(cd));
     }
     for(const c of cls)if(!keep.has(c.id))await delClub(c.id);
     if(ch.id)for(const [col,arr] of [["visits",S.visits],["plans",S.plans]])for(const v of arr.filter(v=>v.churchId===ch.id))if(v.countryId!==data.countryId||(v.region||"")!==data.region||(v.area||"")!==data.area||(v.center||"")!==data.center)await db.doc(col+"/"+v.id).update({countryId:data.countryId,region:data.region,area:data.area,center:data.center}).catch(e=>console.error(e));
@@ -2178,19 +2184,19 @@ function visitForm(clubId,planId,visitId){
     const date=val(f,"vDate");if(!date)return merr(t("req"));
     const kraw=toEn(val(f,"vKids"));const kids=kraw===""?null:Math.max(0,parseInt(kraw,10)||0);
     $("msave").textContent=t("saving");
-    const ref=ev?db.doc("visits/"+ev.id):db.collection("visits").doc();
+    const ref=ev?db.doc("visits/"+ev.id):(($("mform")||{}).__r=($("mform")||{}).__r||db.collection("visits").doc());
     const sc={countryId:ch.countryId,region:ch.region||"",area:ch.city||"",center:ch.center||""};
     const ids=[];
     for(const sl of slots){
-      if(sl.data){const ir=db.collection("storyImages").doc();await ir.set(Object.assign({visitId:ref.id,data:sl.data},sc));imgCache[ir.id]=sl.data;ids.push(ir.id)}
+      if(sl.data){const ir=db.collection("storyImages").doc();await wq(ir.set(Object.assign({visitId:ref.id,data:sl.data},sc)));imgCache[ir.id]=sl.data;ids.push(ir.id)}
       else if(sl.id)ids.push(sl.id);
     }
     const tIds=pickedTeam(f);const vd=Object.assign({clubId:c.id,churchId:ch.id,date,teamIds:tIds,visitor:val(f,"vBy")||teamNames(tIds).join("، "),notes:val(f,"vNotes"),images:ids,by:(ev&&ev.by)||S.me.id,createdAt:(ev&&ev.createdAt)||Date.now()},sc);
     if(kids!==null)vd.kids=kids;if(ev)vd.updatedAt=Date.now();
-    await ref.set(vd);
+    await wq(ref.set(vd));
     for(const old of ((ev&&ev.images)||[]))if(!ids.includes(old))await db.doc("storyImages/"+old).delete().catch(()=>{});
     const latest=!S.visits.some(v=>v.clubId===c.id&&v.id!==ref.id&&(v.date||"")>date);
-    if(kids!==null&&latest&&kids!==(+c.kids||0))await db.doc("clubs/"+c.id).update({kids,updatedAt:Date.now()});
+    if(kids!==null&&latest&&kids!==(+c.kids||0))await wq(db.doc("clubs/"+c.id).update({kids,updatedAt:Date.now()}));
     if(!ev)for(const p of S.plans.filter(p=>p.clubId===c.id&&(p.id===planId||p.date<=addDays(date,14))))await db.doc("plans/"+p.id).delete().catch(()=>{});
     logAct(ev?"edit":"add","visit",ch.name+" · "+progName(c.program)+" · "+date+(ids.length?" · 📷"+ids.length:""),ch.countryId);
   });
@@ -2233,11 +2239,14 @@ function installSheet(){
 }
 
 /* ---------- deletes ---------- */
-async function delClub(id){for(const v of S.visits.filter(v=>v.clubId===id))await delVisit(v.id);for(const p of S.plans.filter(p=>p.clubId===id))await db.doc("plans/"+p.id).delete();await db.doc("clubs/"+id).delete()}
-async function delChurch(id){for(const c of S.clubs.filter(c=>c.churchId===id))await delClub(c.id);await db.doc("churches/"+id).delete()}
+// أرشفة بدل المسح: النادي/الكنيسة يختفوا من التطبيق، بس زياراتهم وصورهم تفضل علشان أرقام التقارير القديمة ماتتغيرش
+async function delClub(id){for(const p of S.plans.filter(p=>p.clubId===id))await db.doc("plans/"+p.id).delete().catch(()=>{});await db.doc("clubs/"+id).set({archived:true,archivedAt:Date.now(),archivedBy:(S.me&&S.me.id)||""},{merge:true})}
+async function delChurch(id){for(const c of S.clubs.filter(c=>c.churchId===id))await delClub(c.id);await db.doc("churches/"+id).set({archived:true,archivedAt:Date.now(),archivedBy:(S.me&&S.me.id)||""},{merge:true})}
 async function delStory(id){const s=S.stories.find(x=>x.id===id);for(const i of (s&&s.images)||[])await db.doc("storyImages/"+i).delete();await db.doc("stories/"+id).delete()}
 async function delCountry(id){for(const ch of S.churches.filter(c=>c.countryId===id))await delChurch(ch.id);for(const s of S.stories.filter(s=>s.countryId===id))await delStory(s.id);await db.doc("countries/"+id).delete();if(S.countryId===id)S.countryId=null}
 const DEL_PASS="0000";
+// الحفظ من غير نت: Firestore بيحفظ على الجهاز فوراً وبيرفع لما النت يرجع، فمانستناش السيرفر أكتر من 4 ثواني
+let wqNoted=0;function wq(p){p.catch(e=>{console.error(e);toast(t("failed")+" ("+(e.code||"")+")")});return Promise.race([p,new Promise(r=>setTimeout(()=>{if(Date.now()-wqNoted>8000){wqNoted=Date.now();toast(t("savedOffline"))}r("queued")},4000))])}
 function askDelPass(label,fn){const f=openModal(t("delTitle"),`<div class="viewbar" style="margin:0;background:var(--red-soft,#fde8e8);color:var(--red)">${I.del} ${esc(t("delWarn"))}${label?` <b>${esc(label)}</b>`:""}</div>
    <div class="f"><label for="delPass">${esc(t("delPassL"))}</label><input id="delPass" type="password" inputmode="numeric" autocomplete="off" dir="ltr" style="letter-spacing:6px;text-align:center;font-size:1.2rem"></div>`,async f=>{
     if(val(f,"delPass")!==DEL_PASS){merr(t("badPass"));f.querySelector("#delPass").value="";f.querySelector("#delPass").focus();setTimeout(()=>{const x=$("msave");if(x)x.textContent=t("del")},0);return false}
@@ -2250,7 +2259,7 @@ async function doDelete(kind,id){
   const lab=ent?(kind==="country"?cname(ent):kind==="story"?ent.title:kind==="finance"?cname(S.countries.find(c=>c.id===ent.countryId))+" · "+(ent.month||ent.year):(kind==="visit"||kind==="plan")?((S.churches.find(c=>c.id===ent.churchId)||{}).name||"")+" · "+ent.date:(kind==="training"||kind==="resource"||kind==="meet"||kind==="comp")?(ent.title||ent.date):ent.name):"";
   const lcid=ent?(kind==="country"?ent.id:ent.countryId):"";
   try{if(kind==="country")await delCountry(id);else if(kind==="church")await delChurch(id);else if(kind==="visit")await delVisit(id);else if(kind==="comp"){const x=S.competitions.find(z=>z.id===id);for(const i of (x&&x.images)||[])await db.doc("storyImages/"+i).delete().catch(()=>{});await db.doc("competitions/"+id).delete()}else if(kind==="pray"){await db.doc("prayers/"+id).delete()}else if(kind==="meet"){const x=S.meetings.find(z=>z.id===id);for(const i of (x&&x.images)||[])await db.doc("storyImages/"+i).delete().catch(()=>{});await db.doc("meetings/"+id).delete()}else if(kind==="member")await db.doc("team/"+id).delete();else if(kind==="story")await delStory(id);else if(kind==="plan")await db.doc("plans/"+id).delete();else if(kind==="finance")await db.doc("finance/"+id).delete();else if(kind==="training"){const x=S.trainings.find(z=>z.id===id);for(const i of (x&&x.images)||[])await db.doc("storyImages/"+i).delete().catch(()=>{});await db.doc("trainings/"+id).delete()}else if(kind==="resource")await db.doc("resources/"+id).delete();logAct("del",kind,lab,lcid);toast(t("deleted"));render()}
-  catch(e){console.error(e);toast(e&&e.code==="invalid_argument"?t("noPerm"):t("failed"))}
+  catch(e){console.error(e);toast(e&&["permission-denied","invalid-argument","invalid_argument"].includes(e.code)?t("noPerm"):t("failed"))}
 }
 
 
@@ -2463,7 +2472,7 @@ function prayForm(x){
     if(!canAll()&&!inScope(data))return merr(t("outScope")+" "+myScopes().map(scopeTxt).join("، "));
     if(!data.countryId)return merr(t("needCountry"));if(!data.date)return merr(t("req"));if(!data.prayFor&&!data.thankFor)return merr(t("prayNeed"));
     $("msave").textContent=t("saving");
-    const ref=x.id?db.doc("prayers/"+x.id):db.collection("prayers").doc();await ref.set(data);
+    const ref=x.id?db.doc("prayers/"+x.id):(($("mform")||{}).__r=($("mform")||{}).__r||db.collection("prayers").doc());await ref.set(data);
     logAct(x.id?"edit":"add","pray",(data.prayFor||data.thankFor).slice(0,60)+" · "+data.date,data.countryId);
   });
   if(myReg()){["prRegion"].concat(myArea()?["prTown"]:[]).forEach(id=>{const e=f.querySelector("#"+id);e.readOnly=true;e.style.opacity=".7"})}
@@ -2969,13 +2978,15 @@ function vCheck(d){const Z=S.chkData;if(isAdmin()&&(!Z||Date.now()-(Z.at||0)>30*
   if(sel){const x=Z&&Z.countries&&Z.countries[sel.k];const L=chkMine(sel.k);const me=L.find(y=>S.me&&y.by===S.me.id);
     h+=`<div class="panel chkrep" id="chkRep"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">${flagOf(sel.c,"chkf")}<h3 style="margin:0">${esc(sel.r?cname(sel.c)+" — "+sel.r:sel.lab)}${sel.mgr?` <small class="muted" style="font-weight:600">· ${esc(sel.mgr)}</small>`:""}</h3></div>${(()=>{const g=chkGreet(sel,x),m=chkMsgParts(sel,x);return `<div class="chkmsg"><p><b>${esc(g.hi)}</b></p>${g.th?`<p>${esc(g.th)}</p>`:""}</div><div class="chkh">📊 ${esc(t("chkData"))}</div>${chkLines(sel.c,x)}${x?`<div class="chk2"><div class="chkst"><div class="chkh">✨ ${esc(t("chkStrong"))}</div><ul>${m.S2.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></div><div class="chkpr"><div class="chkh">🎯 ${esc(sel.r||S.lang!=="ar"?t("chkNext"):"أولويات الفترة القادمة")}</div><ul>${m.P.map(v=>`<li>${esc(v.t)}${v.items.length?(v.items.length>4?`<details class="chkdet"><summary>${esc(t("chkShow").replace("{n}",nf(v.items.length)))}</summary><ul>${v.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></details>`:`<ul>${v.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`):""}</li>`).join("")}</ul></div></div><p class="chkend">${esc(g.end)}</p>`:""}`})()}
      ${L.length?`<div class="chkwho">${L.map(y=>`<div>${y.ok?"✅":"✏️"} <b>${esc(y.byName||"")}</b> <span class="muted">${new Date(y.at).toLocaleDateString(S.lang==="ar"?"ar-EG":"en-GB")}</span>${y.note?` — ${esc(y.note)}`:""}</div>`).join("")}</div>`:""}
-     ${canRead0()?`<div class="chkact"><button class="btn green" data-act="chkOk" data-id="${esc(sel.k)}">✅ ${esc(t("chkOk"))}</button><button class="btn ghost" data-act="chkFixOpen">✏️ ${esc(t("chkFix"))}</button>${isAdmin()?`<button class="btn ghost" data-act="chkCopyOne" data-id="${esc(sel.k)}">📋 ${esc(t("chkCopyOne"))}</button>`:""}</div>
-     <div class="chkfix" ${S.chkFix?"":"hidden"}><textarea id="chkNote" rows="3" placeholder="${esc(t("chkFixPh"))}">${esc(me&&!me.ok?me.note||"":"")}</textarea><button class="btn small" data-act="chkFixSend" data-id="${esc(sel.k)}">${esc(t("save"))}</button></div>`:""}</div>`}
+     ${canCheckUnit(sel)?`<div class="chkact"><button class="btn green" data-act="chkOk" data-id="${esc(sel.k)}">✅ ${esc(t("chkOk"))}</button><button class="btn ghost" data-act="chkFixOpen">✏️ ${esc(t("chkFix"))}</button>${isAdmin()?`<button class="btn ghost" data-act="chkCopyOne" data-id="${esc(sel.k)}">📋 ${esc(t("chkCopyOne"))}</button>`:""}</div>
+     <div class="chkfix" ${S.chkFix||(S.chkDraft&&S.chkDraft[sel.k])?"":"hidden"}><textarea id="chkNote" rows="3" maxlength="2000" data-k="${esc(sel.k)}" placeholder="${esc(t("chkFixPh"))}">${esc((S.chkDraft&&S.chkDraft[sel.k]!=null)?S.chkDraft[sel.k]:(me&&!me.ok?me.note||"":""))}</textarea><button class="btn small" data-act="chkFixSend" data-id="${esc(sel.k)}">${esc(t("save"))}</button></div>`:""}</div>`}
   if(isAdmin())h+=`<div class="panel"><b>${esc(t("chkAdminT"))}</b><div class="smscroll" style="margin-top:8px"><table class="smt askt"><thead><tr><th>${esc(t("country"))}</th><th>${esc(t("chkState"))}</th><th>${esc(t("chkNotes"))}</th></tr></thead><tbody>${cs.map(u=>{const L=chkMine(u.k);return `<tr><td class="lab">${esc(u.r?cname(u.c)+" — "+u.r:u.lab)}</td><td>${L.length?L.map(y=>`${y.ok?"✅":"✏️"} ${esc(y.byName||"")}`).join("<br>"):"⏳ "+esc(t("chkWait"))}</td><td class="lab">${L.filter(y=>y.note).map(y=>`<b>${esc(y.byName||"")}:</b> ${esc(y.note)}`).join("<br>")||"—"}</td></tr>`}).join("")}</tbody></table></div></div>`;
   return h}
 const canRead0=()=>S.me&&["admin","manager","leader","viewer","accountant"].includes(role());
-function chkSave(cid,ok,note){const per=chkPer();const cid2=String(cid).replace(/\//g,"-");const id=`${cid2}_${per}_${S.me.id}`;const o={cid:cid2,per,ok,note:note||"",by:S.me.id,byName:S.me.name||S.me.email||"",at:Date.now()};
-  db.collection("checks").doc(id).set(o).then(()=>{toast(ok?t("chkThanks"):t("chkFixSaved"));S.chkFix=false}).catch(()=>toast(t("chkErr")))}
+// مين يأكد بيانات وحدة: الأدمن، أو مسؤول الوحدة (الدولة، أو المنطقة في مصر)
+function canCheckUnit(u){if(!u||!S.me)return false;if(isAdmin())return true;if(role()!=="leader")return false;return myScopes().some(x=>x.c===u.c.id&&(!u.r||!x.r||(x.r===u.r&&!x.a)))}
+function chkSave(cid,ok,note){if(String(note||"").length>2000){toast(t("chkTooLong"));return}const per=chkPer();const cid2=String(cid).replace(/\//g,"-");const id=`${cid2}_${per}_${S.me.id}`;const o={cid:cid2,per,ok,note:note||"",by:S.me.id,byName:S.me.name||S.me.email||"",at:Date.now()};
+  db.collection("checks").doc(id).set(o).then(()=>{toast(ok?t("chkThanks"):t("chkFixSaved"));S.chkFix=false;if(S.chkDraft)delete S.chkDraft[cid];render()}).catch(()=>toast(t("chkErr")))}
 /* ---- صفحة التقارير ---- */
 let rpTok=0;
 function vReports(){
@@ -3217,7 +3228,7 @@ document.addEventListener("change",e=>{
   const uva=e.target.closest&&e.target.closest("[data-uviewall]");if(uva){setUser(uva.dataset.uviewall,{viewAll:uva.checked});return}
   const uc=e.target.closest&&e.target.closest("[data-ucountry]");if(uc){setUser(uc.dataset.ucountry,{countryId:uc.value,region:"",area:"",scopes:uc.value?[uc.value]:[],scopeCountries:uc.value?[uc.value]:[]});return}
   if(e.target.id==="restoreFile"&&e.target.files[0]){restorePick(e.target.files[0]);e.target.value="";return}if(e.target.id==="fQtr"){S.qtr=e.target.value;render();return}if(e.target.id==="fMonth"){S.finMonth=e.target.value;render();return}if(e.target.id==="fYear"){S.gYear=+e.target.value;render();return}const m={fCountry:"country",fStatus:"status",fProg:"program"}[e.target.id];if(m){S.vf[m]=e.target.value;render()}});
-let qT;document.addEventListener("input",e=>{if(e.target.id==="rolesQ"){S.rolesQ=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=$("rolesQ");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},250);return}if(e.target.id==="fQ"){S.vf.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=$("fQ");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},250)}});
+let qT;document.addEventListener("input",e=>{if(e.target.id==="chkNote"){S.chkDraft=S.chkDraft||{};S.chkDraft[e.target.dataset.k]=e.target.value;return}if(e.target.id==="rolesQ"){S.rolesQ=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=$("rolesQ");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},250);return}if(e.target.id==="fQ"){S.vf.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{const pos=e.target.selectionStart;render();const i=$("fQ");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}},250)}});
 $("btnLang").onclick=()=>{S.lang=S.lang==="ar"?"en":"ar";ls.set("aw_lang",S.lang);render()};
 $("btnTheme").onclick=()=>{const dark=S.theme?S.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;S.theme=dark?"light":"dark";ls.set("aw_theme",S.theme);render()};
 $("btnView").onclick=()=>{S.viewMode=!S.viewMode;render()};
@@ -3430,7 +3441,8 @@ function subscribe(name){
   const parts=qs.map(()=>null);
   const merge=()=>{if(!parts.every(Boolean))return;const m={};parts.forEach(p=>p.forEach(x=>m[x.id]=x));let a=Object.values(m);
     if(name==="countries"&&scopedV())a=a.filter(c=>sc.some(x=>x.c===c.id));
-    if(scopedV()&&["churches","clubs","visits","plans","trainings","competitions","meetings","prayers"].includes(name))a=a.filter(o=>inScope(o));S[name]=a;done()};
+    if(scopedV()&&["churches","clubs","visits","plans","trainings","competitions","meetings","prayers"].includes(name))a=a.filter(o=>inScope(o));
+    if(name==="churches"||name==="clubs"){S.arch=S.arch||{};S.arch[name]=a.filter(o=>o.archived);a=a.filter(o=>!o.archived)}S[name]=a;done()};
   qs.forEach((q,i)=>dataUnsubs.push(q.onSnapshot(snap=>{parts[i]=snap.docs.map(x=>Object.assign({id:x.id},x.data()));merge()},err=>{console.error(name,err);parts[i]=parts[i]||[];merge()})));
 }
 // يكتب المنطقة والمنطقة الفرعية على النوادي والزيارات والخطط القديمة (علشان صلاحيات مسؤولي المناطق)
